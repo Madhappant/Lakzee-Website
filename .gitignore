@@ -8,3 +8,4 @@ node_modules/
 .nitro/
 .env
 .lovable
+node_modules
