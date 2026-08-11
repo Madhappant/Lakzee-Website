@@ -1,4 +1,4 @@
-export function renderErrorPage(): string {
+export function renderErrorPage(error?: unknown): string {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -20,6 +20,7 @@ export function renderErrorPage(): string {
     <div class="card">
       <h1>This page didn't load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <pre style="text-align: left; background: #fee2e2; color: #b91c1c; padding: 1rem; border-radius: 0.375rem; overflow-x: auto; font-size: 12px; margin-bottom: 1.5rem;">${error instanceof Error ? error.stack || error.message : String(error)}</pre>
       <div class="actions">
         <button class="primary" onclick="location.reload()">Try again</button>
         <a class="secondary" href="/">Go home</a>
