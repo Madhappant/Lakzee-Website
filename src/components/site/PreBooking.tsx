@@ -31,12 +31,31 @@ export function PreBooking() {
     };
 
     try {
-      const res = await submitPrebookingFn({ data });
-      if (res.success) {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "d75d96f8-8947-4389-9290-70be77464ce3",
+          subject: "New Pre-booking - Lakzee Fitness",
+          from_name: data.name,
+          Name: data.name,
+          Phone: data.phone,
+          Email: data.email || "Not provided",
+          Goal: data.goal,
+          Package: data.plan,
+          "Start Date": data.date,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
         setStatus("success");
       } else {
         setStatus("error");
-        setErrorMsg(res.error || "Failed to submit.");
+        setErrorMsg(result.message || "Failed to submit.");
       }
     } catch (err) {
       setStatus("error");
