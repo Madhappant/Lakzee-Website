@@ -1,7 +1,7 @@
 import { media } from "@/lib/media";
 
 export const BRAND = {
-  domain: "https://lakzeefitness.com",
+  domain: "https://lakzee32.com",
   name: "LAKZEE FITNESS",
   tagline: "Fitness friend forever",
   founder: "Sakthi Vel",
