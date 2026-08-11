@@ -53,6 +53,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">
           The page couldn't load right now. You can try refreshing or head back home.
         </p>
+        <div className="mt-4 text-left text-xs text-red-500 overflow-auto max-h-40 bg-red-500/10 p-2 rounded">
+          <strong>Error:</strong> {error.message}
+          <br />
+          <pre>{error.stack}</pre>
+        </div>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <button
             onClick={() => {
