@@ -11,25 +11,35 @@ const contactSchema = z.object({
 export const submitContactFn = createServerFn({ method: "POST" })
   .validator((data: unknown) => contactSchema.parse(data))
   .handler(async ({ data }) => {
-    // Lead Delivery Pipeline Configuration
-    const dbUrl = process.env["DATABASE_URL"];
-    const emailKey = process.env["RESEND_API_KEY"];
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "d75d96f8-8947-4389-9290-70be77464ce3",
+          subject: "New Contact Message - Lakzee Fitness",
+          from_name: data.name,
+          Name: data.name,
+          Phone: data.phone,
+          Email: data.email || "Not provided",
+          Message: data.message,
+        }),
+      });
 
-    if (!dbUrl || !emailKey) {
-      // No credentials provided.
-      // Do not fake a successful submission.
+      const result = await response.json();
+      if (result.success) {
+        return { success: true };
+      }
+      return { success: false, error: result.message || "Failed to send message." };
+    } catch (err) {
       return {
         success: false,
         error: "Unable to submit right now. Please call or WhatsApp Lakzee Fitness directly.",
       };
     }
-
-    // In a production environment with credentials, you would insert into MongoDB here:
-    // await db.collection("leads").insertOne({ ...data, type: "contact", status: "NEW", createdAt: new Date() })
-    // await resend.emails.send({ ... })
-
-    console.log("Mock Lead Inserted:", data);
-    return { success: true };
   });
 
 const prebookingSchema = z.object({
@@ -44,22 +54,35 @@ const prebookingSchema = z.object({
 export const submitPrebookingFn = createServerFn({ method: "POST" })
   .validator((data: unknown) => prebookingSchema.parse(data))
   .handler(async ({ data }) => {
-    // Lead Delivery Pipeline Configuration
-    const dbUrl = process.env["DATABASE_URL"];
-    const emailKey = process.env["RESEND_API_KEY"];
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "d75d96f8-8947-4389-9290-70be77464ce3",
+          subject: "New Pre-booking - Lakzee Fitness",
+          from_name: data.name,
+          Name: data.name,
+          Phone: data.phone,
+          Email: data.email || "Not provided",
+          Goal: data.goal,
+          Package: data.plan,
+          "Start Date": data.date,
+        }),
+      });
 
-    if (!dbUrl || !emailKey) {
-      // No credentials provided.
+      const result = await response.json();
+      if (result.success) {
+        return { success: true };
+      }
+      return { success: false, error: result.message || "Failed to send message." };
+    } catch (err) {
       return {
         success: false,
         error: "Unable to submit right now. Please call or WhatsApp Lakzee Fitness directly.",
       };
     }
-
-    // In a production environment with credentials, you would insert into MongoDB here:
-    // await db.collection("leads").insertOne({ ...data, type: "prebooking", status: "NEW", createdAt: new Date() })
-    // await resend.emails.send({ ... })
-
-    console.log("Mock Prebooking Inserted:", data);
-    return { success: true };
   });
