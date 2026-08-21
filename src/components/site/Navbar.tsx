@@ -23,59 +23,61 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled && !open ? "border-b border-border bg-background/92 backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:px-10">
-        <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${BRAND.name} home`}>
-          <img
-            src={media["logo"]}
-            alt=""
-            width={80}
-            height={80}
-            className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
-          />
-          <span className="display whitespace-nowrap text-xl tracking-[0.18em] sm:text-2xl">
-            Lakzee <span className="text-brand">Fitness</span>
-          </span>
-        </a>
-
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="link-underline text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#prebooking"
-            className="clip-angle-tl bg-brand px-6 py-3 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
-            style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}
-          >
-            Join Now
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          scrolled && !open ? "border-b border-border bg-background/92 backdrop-blur-md" : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:px-10">
+          <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${BRAND.name} home`}>
+            <img
+              src={media["logo"]}
+              alt=""
+              width={80}
+              height={80}
+              className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+            />
+            <span className="display whitespace-nowrap text-xl tracking-[0.18em] sm:text-2xl">
+              Lakzee <span className="text-brand">Fitness</span>
+            </span>
           </a>
-        </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          className="grid size-11 place-items-center border border-border text-foreground xl:hidden"
-        >
-          <Menu className="size-5" aria-hidden="true" />
-        </button>
-      </div>
+          <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="link-underline text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#prebooking"
+              className="clip-angle-tl bg-brand px-6 py-3 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
+              style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}
+            >
+              Join Now
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="grid size-11 place-items-center border border-border text-foreground xl:hidden"
+          >
+            <Menu className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
 
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-50 bg-background xl:hidden"
+            className="fixed inset-0 z-[60] bg-background xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -119,6 +121,6 @@ export function Navbar() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

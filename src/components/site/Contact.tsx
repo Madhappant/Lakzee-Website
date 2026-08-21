@@ -1,29 +1,47 @@
 import { useState, type FormEvent } from "react";
-import { Instagram, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { motion } from "motion/react";
+import { Instagram, Mail, MapPin, MessageCircle, Phone, Send, Loader2 } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
 import { BRAND } from "@/lib/site";
-import { submitContactFn } from "@/lib/actions";
+import { validatePhone, validateEmail, validateName, validateMessage } from "@/lib/validation";
 
 const inputClass =
-  "min-h-13 w-full border border-border bg-surface px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none";
+  "min-h-[3.25rem] w-full rounded-md border border-border bg-surface px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none transition-shadow";
+const labelClass = "eyebrow mb-2 block text-muted-foreground";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+
+  const markTouched = (field: string) => setTouched((prev) => ({ ...prev, [field]: true }));
+
+  const nameError = (touched.name || submitAttempted) ? validateName(name) : "";
+  const phoneError = (touched.phone || submitAttempted) ? validatePhone(phone) : "";
+  const emailError = (touched.email || submitAttempted) ? validateEmail(email) : "";
+  const messageError = (touched.message || submitAttempted) ? validateMessage(message) : "";
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "loading") return;
+    setSubmitAttempted(true);
+
+    const nErr = validateName(name);
+    const pErr = validatePhone(phone);
+    const eErr = validateEmail(email);
+    const mErr = validateMessage(message);
+    
+    if (nErr || pErr || eErr || mErr) return;
+
     setStatus("loading");
     setErrorMsg("");
-
-    const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get("name") as string,
-      phone: formData.get("phone") as string,
-      email: formData.get("email") as string,
-      message: formData.get("message") as string,
-    };
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -35,11 +53,11 @@ export function Contact() {
         body: JSON.stringify({
           access_key: "d75d96f8-8947-4389-9290-70be77464ce3",
           subject: "New Contact Message - Lakzee Fitness",
-          from_name: data.name,
-          Name: data.name,
-          Phone: data.phone,
-          Email: data.email || "Not provided",
-          Message: data.message,
+          from_name: name,
+          Name: name,
+          Phone: phone,
+          Email: email,
+          Message: message,
         }),
       });
 
@@ -48,11 +66,11 @@ export function Contact() {
         setStatus("success");
       } else {
         setStatus("error");
-        setErrorMsg(result.message || "Failed to send message.");
+        setErrorMsg(result.message || "Failed to send message. Please try again.");
       }
     } catch (err) {
       setStatus("error");
-      setErrorMsg("Unable to submit right now. Please call or WhatsApp Lakzee Fitness directly.");
+      setErrorMsg("We couldn't send your message right now. Please check your connection and try again.");
     }
   };
 
@@ -149,74 +167,172 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={onSubmit} className="border border-border bg-background p-7">
-              <h3 className="text-3xl text-foreground">Send a message</h3>
-              <div className="mt-6 grid gap-4">
-                <div>
-                  <label htmlFor="contact-name" className="eyebrow mb-2 block">
-                    Name
-                  </label>
-                  <input id="contact-name" name="name" required className={inputClass} placeholder="Your name" />
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="contact-phone" className="eyebrow mb-2 block">
-                      Phone
-                    </label>
-                    <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      className={inputClass}
-                      placeholder="90876 89926"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="contact-email" className="eyebrow mb-2 block">
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      className={inputClass}
-                      placeholder="you@email.com"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="contact-message" className="eyebrow mb-2 block">
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={4}
-                    required
-                    className="w-full border border-border bg-surface p-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none"
-                    placeholder="Tell us about your goal"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="grid min-h-14 place-items-center bg-brand text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-brand-deep disabled:opacity-70"
+            <div className="rounded-xl border border-border bg-surface/50 p-6 shadow-xl backdrop-blur-sm sm:p-9">
+              {status === "success" ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="grid min-h-[360px] place-items-center text-center"
+                  aria-live="polite"
                 >
-                  <span className="flex items-center gap-2">
-                    <Send className="size-4" aria-hidden="true" /> {status === "loading" ? "Sending..." : "Send message"}
-                  </span>
-                </button>
-                <div aria-live="polite" className="min-h-5 text-sm">
-                  {status === "success" && (
-                    <p className="text-brand">Thanks — your message is with the Lakzee team. We'll call you back shortly.</p>
-                  )}
-                  {status === "error" && (
-                    <p className="text-red-500 font-medium">{errorMsg}</p>
-                  )}
-                </div>
-              </div>
-            </form>
+                  <div>
+                    <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+                      <Send className="size-7" />
+                    </div>
+                    <h3 className="mt-6 text-2xl text-foreground sm:text-3xl">Message Sent!</h3>
+                    <p className="mx-auto mt-4 max-w-[280px] text-sm leading-relaxed text-muted-foreground">
+                      Thanks, <strong>{name.split(" ")[0]}</strong>. We've received your message and will get back to you shortly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStatus("idle");
+                        setName("");
+                        setPhone("");
+                        setEmail("");
+                        setMessage("");
+                        setSubmitAttempted(false);
+                        setTouched({});
+                      }}
+                      className="mt-8 rounded border border-border px-6 py-2.5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-foreground transition-colors hover:border-brand hover:text-brand"
+                    >
+                      Send another
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <form onSubmit={onSubmit} className="grid gap-6">
+                  <div>
+                    <h3 className="text-2xl text-foreground sm:text-3xl">Send Us a Message</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Have a question? We're here to help.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-5">
+                    <div>
+                      <label htmlFor="contact-name" className={labelClass}>
+                        Full Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        inputMode="text"
+                        autoComplete="name"
+                        className={`${inputClass} ${nameError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                        placeholder="John Smith"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        onBlur={() => markTouched("name")}
+                        aria-invalid={!!nameError}
+                      />
+                      {nameError && (
+                        <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                          {nameError}
+                        </motion.p>
+                      )}
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div className="sm:col-span-1">
+                        <label htmlFor="contact-phone" className={labelClass}>
+                          Mobile Number
+                        </label>
+                        <div className="relative">
+                          <input
+                            id="contact-phone"
+                            name="phone"
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            className={`${inputClass} pl-[3.25rem] ${phoneError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                            placeholder="98765 43210"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            onBlur={() => markTouched("phone")}
+                            aria-invalid={!!phoneError}
+                          />
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                            +91
+                          </span>
+                        </div>
+                        {phoneError && (
+                          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                            {phoneError}
+                          </motion.p>
+                        )}
+                      </div>
+                      <div className="sm:col-span-1">
+                        <label htmlFor="contact-email" className={labelClass}>
+                          Email Address
+                        </label>
+                        <input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          className={`${inputClass} ${emailError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                          placeholder="you@example.com"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          onBlur={() => markTouched("email")}
+                          aria-invalid={!!emailError}
+                        />
+                        {emailError && (
+                          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                            {emailError}
+                          </motion.p>
+                        )}
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor="contact-message" className={labelClass}>
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows={4}
+                        className={`min-h-[8rem] w-full resize-y rounded-md border border-border bg-surface p-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none transition-shadow ${messageError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                        placeholder="Tell us how we can help you..."
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        onBlur={() => markTouched("message")}
+                        aria-invalid={!!messageError}
+                      />
+                      {messageError && (
+                        <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                          {messageError}
+                        </motion.p>
+                      )}
+                    </div>
+                    <div className="mt-2">
+                      {status === "error" && (
+                        <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mb-4 rounded-md border border-red-500/50 bg-red-500/10 p-3 text-sm text-red-500">
+                          {errorMsg}
+                        </motion.div>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={status === "loading"}
+                        className="grid min-h-[3.5rem] w-full place-items-center rounded-md bg-brand text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all hover:bg-brand-deep disabled:opacity-70 disabled:hover:bg-brand"
+                      >
+                        {status === "loading" ? (
+                          <span className="flex items-center gap-2">
+                            <Loader2 className="size-4 animate-spin" /> Sending...
+                          </span>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            <Send className="size-4" aria-hidden="true" /> Send Message
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              )}
+            </div>
           </Reveal>
         </div>
 
