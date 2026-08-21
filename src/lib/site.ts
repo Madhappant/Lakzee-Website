@@ -6,8 +6,8 @@ export const BRAND = {
   tagline: "Fitness friend forever",
   founder: "Sakthi Vel",
   email: "zeroonefitness@gmail.com",
-  instagram: "@gym_lakzee_fitness_studio",
-  instagramUrl: "https://instagram.com/gym_lakzee_fitness_studio",
+  instagram: "@lakzee.fitness",
+  instagramUrl: "https://instagram.com/lakzee.fitness",
   phones: ["9087689926", "9087520750"],
   whatsapp: "919087689926",
   address: [
