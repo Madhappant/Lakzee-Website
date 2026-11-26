@@ -1,15 +1,25 @@
-import { useState, type FormEvent } from "react";
-import { motion } from "motion/react";
-import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
-import { Reveal } from "@/components/site/Reveal";
-import { AmbientGlow } from "@/components/site/AmbientGlow";
-import { MEMBERSHIPS } from "@/lib/site";
-import { validatePhone, validateEmail, validateName, validateDate } from "@/lib/validation";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, Check, CheckCircle2, Loader2, Phone } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { BRAND, MEMBERSHIPS } from "@/lib/site";
+import {
+  validatePhone,
+  validateEmail,
+  validateName,
+  validateDate,
+} from "@/lib/validation";
+import { LuxuryReveal } from "@/components/site/LuxuryPrimitives";
 
 const fieldClass =
-  "min-h-[3.25rem] w-full rounded-md border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none transition-shadow";
+  "h-12 w-full rounded-2xl border border-[#7d929e]/40 bg-[#dbd4cc]/55 px-4 text-sm leading-normal text-coffee placeholder:text-steel-accessible focus:border-yale focus:ring-2 focus:ring-yale/20 focus:outline-none transition-colors";
 
-const labelClass = "eyebrow mb-2 block text-muted-foreground";
+const labelClass = "mb-2 block text-sm font-medium text-coffee";
 
 const GOALS = [
   "Weight Loss",
@@ -22,34 +32,74 @@ const GOALS = [
   "Other",
 ];
 
-export function PreBooking() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+function getLocalToday(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export function PreBooking({
+  selectedPlan = "",
+  selectedGoal = "",
+  onPlanChange,
+}: {
+  selectedPlan?: string;
+  selectedGoal?: string;
+  onPlanChange?: (plan: string) => void;
+}) {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  // Form State
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [goal, setGoal] = useState("");
-  const [plan, setPlan] = useState("");
-  
-  // Date State - prevent past dates
-  const today = new Date().toISOString().split('T')[0];
+  const [goal, setGoal] = useState(selectedGoal);
+  const [customGoal, setCustomGoal] = useState("");
+  const [plan, setPlan] = useState(selectedPlan);
+
+  const today = getLocalToday();
   const [date, setDate] = useState(today);
 
-  // Touched State
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [touched, setTouched] = useState<{
+    name?: boolean;
+    phone?: boolean;
+    email?: boolean;
+    date?: boolean;
+    goal?: boolean;
+    plan?: boolean;
+  }>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
-  const markTouched = (field: string) => setTouched((prev) => ({ ...prev, [field]: true }));
+  useEffect(() => {
+    if (selectedPlan) setPlan(selectedPlan);
+  }, [selectedPlan]);
 
-  // Validation
-  const nameError = (touched.name || submitAttempted) ? validateName(name) : "";
-  const phoneError = (touched.phone || submitAttempted) ? validatePhone(phone) : "";
-  const emailError = (touched.email || submitAttempted) ? validateEmail(email) : "";
-  const dateError = (touched.date || submitAttempted) ? validateDate(date) : "";
-  const goalError = (touched.goal || submitAttempted) && !goal ? "Please select your fitness goal." : "";
-  const planError = (touched.plan || submitAttempted) && !plan ? "Please select a membership package." : "";
+  useEffect(() => {
+    if (selectedGoal) setGoal(selectedGoal);
+  }, [selectedGoal]);
+
+  const markTouched = (
+    field: "name" | "phone" | "email" | "date" | "goal" | "plan",
+  ) => setTouched((prev) => ({ ...prev, [field]: true }));
+
+  const nameError = touched.name || submitAttempted ? validateName(name) : "";
+  const phoneError =
+    touched.phone || submitAttempted ? validatePhone(phone) : "";
+  const emailError =
+    touched.email || submitAttempted ? validateEmail(email) : "";
+  const dateError = touched.date || submitAttempted ? validateDate(date) : "";
+  const goalError =
+    (touched.goal || submitAttempted) && !goal
+      ? "Please select your fitness goal."
+      : "";
+  const planError =
+    (touched.plan || submitAttempted) && !plan
+      ? "Please select a membership package."
+      : "";
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -60,11 +110,16 @@ export function PreBooking() {
     const pErr = validatePhone(phone);
     const eErr = validateEmail(email);
     const dErr = validateDate(date);
-    
+
     if (nErr || pErr || eErr || dErr || !goal || !plan) return;
 
     setStatus("loading");
     setErrorMsg("");
+
+    const submittedGoal =
+      goal === "Other" && customGoal.trim()
+        ? `Other: ${customGoal.trim()}`
+        : goal;
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -80,7 +135,7 @@ export function PreBooking() {
           Name: name,
           Phone: phone,
           Email: email,
-          Goal: goal,
+          Goal: submittedGoal,
           Package: plan,
           "Start Date": date,
         }),
@@ -91,105 +146,146 @@ export function PreBooking() {
         setStatus("success");
       } else {
         setStatus("error");
-        setErrorMsg(result.message || "We couldn't complete your booking right now. Please try again.");
+        setErrorMsg(
+          result.message ||
+            `Booking could not go through. Retry in a moment or call ${BRAND.phones[0]}.`,
+        );
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setErrorMsg("We couldn't complete your booking right now. Please check your connection and try again.");
+      setErrorMsg(
+        `Network request failed. Check your connection and retry, or call ${BRAND.phones[0]}.`,
+      );
     }
   };
 
   return (
     <section
       id="prebooking"
-      className="texture-grain relative z-0 overflow-hidden border-t border-border bg-background py-24 lg:py-32"
+      className="border-t border-[#7d929e]/30 bg-dust py-20 lg:py-28"
     >
-      <AmbientGlow delay={0.8} className="right-[-20%] bottom-[-20%]" />
-      <div
-        className="stripe-outline absolute -left-16 top-0 hidden h-full w-64 -skew-x-12 opacity-40 lg:block"
-        aria-hidden="true"
-      />
-      <div className="relative z-10 mx-auto grid max-w-[1400px] gap-14 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-16">
-        <Reveal>
-          <div>
-            <p className="eyebrow mb-5">Pre-book your membership</p>
-            <h2 className="text-6xl leading-[0.85] sm:text-7xl lg:text-[8rem]">
-              Start.
-              <br />
-              Sweat.
-              <br />
-              <span className="text-brand">Succeed.</span>
-            </h2>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-muted-foreground">
-              Reserve your slot before you walk in. Share your goal and preferred package — our team confirms
-              your start date and the best available offer.
-            </p>
-            
-            <div className="mt-10 grid gap-4 border-l-2 border-brand pl-6">
-              <p className="flex items-center gap-3 text-sm text-foreground">
-                <CheckCircle2 className="size-5 text-brand" /> Quick response
+      <div className="mx-auto grid max-w-[1440px] items-stretch gap-8 px-5 lg:grid-cols-12 lg:gap-10 lg:px-10">
+        <LuxuryReveal className="lg:col-span-5">
+          <div className="flex h-full flex-col justify-between rounded-[28px] bg-yale p-8 text-dust md:p-10">
+            <div>
+              <p className="micro-label mb-3 text-goldenrod">{BRAND.tagline}</p>
+              <h2 className="max-w-[14ch] text-4xl font-normal tracking-tight text-dust md:text-5xl">
+                Reserve your studio slot
+              </h2>
+              <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-dust/80">
+                Share your goal, preferred package, and start date. Our studio
+                team confirms your slot and walks you through the current
+                membership offer before you pay anything.
               </p>
-              <p className="flex items-center gap-3 text-sm text-foreground">
-                <CheckCircle2 className="size-5 text-brand" /> No obligation
+
+              <ul className="mt-9 grid gap-4 border-t border-[#7d929e]/30 pt-7">
+                <li className="flex items-center gap-3 text-sm text-dust">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-goldenrod text-yale">
+                    <Check
+                      className="size-3 stroke-[2.25]"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>Callback confirmation within studio hours</span>
+                </li>
+                <li className="flex items-center gap-3 text-sm text-dust">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-goldenrod text-yale">
+                    <Check
+                      className="size-3 stroke-[2.25]"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>No advance payment required online</span>
+                </li>
+                <li className="flex items-center gap-3 text-sm text-dust">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-goldenrod text-yale">
+                    <Check
+                      className="size-3 stroke-[2.25]"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>Program advice tailored to your starting point</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-10 border-t border-[#7d929e]/30 pt-6">
+              <p className="text-xs font-medium text-steel">
+                Prefer speaking directly with a coach?
               </p>
-              <p className="flex items-center gap-3 text-sm text-foreground">
-                <CheckCircle2 className="size-5 text-brand" /> Personalized guidance
-              </p>
+              <a
+                href={`tel:${BRAND.phones[0]}`}
+                className="tabular-metrics mt-2 inline-flex items-center gap-2.5 text-lg font-semibold text-goldenrod transition-colors hover:text-dust"
+              >
+                <Phone className="size-4 stroke-[2]" aria-hidden="true" />
+                <span>Call {BRAND.phones[0]}</span>
+              </a>
             </div>
           </div>
-        </Reveal>
+        </LuxuryReveal>
 
-        <Reveal delay={0.1}>
-          <div className="rounded-xl border border-border bg-surface/50 p-6 shadow-xl backdrop-blur-sm sm:p-9">
+        <LuxuryReveal delay={0.08} className="lg:col-span-7">
+          <div className="h-full rounded-[28px] border border-[#7d929e]/25 bg-surface p-7 sm:p-10">
             {status === "success" ? (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="grid min-h-[460px] place-items-center text-center"
+              <div
+                className="flex min-h-[460px] flex-col items-start justify-center"
                 aria-live="polite"
               >
-                <div>
-                  <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-brand/10 text-brand">
-                    <Sparkles className="size-10" />
-                  </div>
-                  <h3 className="mt-6 text-4xl text-foreground">✓ You're Pre-Booked!</h3>
-                  <p className="mx-auto mt-4 max-w-[300px] text-base leading-relaxed text-muted-foreground">
-                    Thanks, <strong>{name.split(" ")[0]}</strong>.
-                  </p>
-                  <p className="mx-auto mt-2 max-w-[300px] text-sm leading-relaxed text-muted-foreground">
-                    Our Lakzee Fitness team will contact you shortly to help you choose the best plan and confirm your start date.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStatus("idle");
-                      setName("");
-                      setPhone("");
-                      setEmail("");
-                      setGoal("");
-                      setPlan("");
-                      setSubmitAttempted(false);
-                      setTouched({});
-                    }}
-                    className="mt-8 rounded border border-border px-8 py-3 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-foreground transition-colors hover:border-brand hover:text-brand"
-                  >
-                    Book another slot
-                  </button>
-                </div>
-              </motion.div>
+                <span className="grid size-14 place-items-center rounded-full bg-yale text-goldenrod">
+                  <CheckCircle2
+                    className="size-7 stroke-[1.75]"
+                    aria-hidden="true"
+                  />
+                </span>
+                <h3 className="mt-6 text-4xl font-normal tracking-tight text-coffee">
+                  Slot reserved
+                </h3>
+                <p className="mt-3 max-w-[42ch] text-base leading-relaxed text-coffee/80">
+                  Thank you,{" "}
+                  <strong className="text-coffee">
+                    {name.trim().split(" ")[0]}
+                  </strong>
+                  . Our Lakzee Fitness desk has your{" "}
+                  <strong className="text-coffee">{plan}</strong> request for{" "}
+                  <span className="tabular-metrics">{date}</span> and will reach
+                  out on <span className="tabular-metrics">{phone}</span>{" "}
+                  shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatus("idle");
+                    setName("");
+                    setPhone("");
+                    setEmail("");
+                    setGoal("");
+                    setCustomGoal("");
+                    setPlan("");
+                    onPlanChange?.("");
+                    setSubmitAttempted(false);
+                    setTouched({});
+                  }}
+                  className="mt-8 min-h-11 rounded-full border border-yale px-6 text-xs font-semibold uppercase tracking-[0.14em] text-yale transition-colors hover:border-goldenrod hover:bg-goldenrod hover:text-yale"
+                >
+                  Reserve another slot
+                </button>
+              </div>
             ) : (
-              <form onSubmit={onSubmit} className="grid gap-6">
+              <form onSubmit={onSubmit} noValidate className="grid gap-6">
                 <div>
-                  <h3 className="text-2xl text-foreground sm:text-3xl">Start Your Fitness Journey</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Tell us a little about your goals and we'll help you choose the right Lakzee Fitness plan.
+                  <h3 className="text-3xl font-normal tracking-tight text-coffee sm:text-4xl">
+                    Booking details
+                  </h3>
+                  <p className="mt-2 text-sm text-coffee/75">
+                    Complete your details to lock in a visit and current
+                    membership offer.
                   </p>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="sm:col-span-1">
+                  <div>
                     <label htmlFor="pb-name" className={labelClass}>
-                      Full Name
+                      Full name
                     </label>
                     <input
                       id="pb-name"
@@ -197,23 +293,26 @@ export function PreBooking() {
                       type="text"
                       inputMode="text"
                       autoComplete="name"
-                      className={`${fieldClass} ${nameError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
-                      placeholder="John Smith"
+                      className={`${fieldClass} ${nameError ? "border-red-700 focus:border-red-700 focus:ring-red-700/20" : ""}`}
+                      placeholder="Full name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       onBlur={() => markTouched("name")}
                       aria-invalid={!!nameError}
                     />
-                    {nameError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                    {nameError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {nameError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
-                  
-                  <div className="sm:col-span-1">
+
+                  <div>
                     <label htmlFor="pb-phone" className={labelClass}>
-                      Mobile Number
+                      Mobile number
                     </label>
                     <div className="relative">
                       <input
@@ -222,29 +321,32 @@ export function PreBooking() {
                         type="tel"
                         inputMode="tel"
                         autoComplete="tel"
-                        className={`${fieldClass} pl-[3.25rem] ${phoneError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                        className={`${fieldClass} tabular-metrics pl-12 ${phoneError ? "border-red-700 focus:border-red-700 focus:ring-red-700/20" : ""}`}
                         placeholder="98765 43210"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         onBlur={() => markTouched("phone")}
                         aria-invalid={!!phoneError}
                       />
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                      <span className="tabular-metrics pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-steel-accessible">
                         +91
                       </span>
                     </div>
-                    {phoneError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                    {phoneError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {phoneError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="sm:col-span-1">
+                  <div>
                     <label htmlFor="pb-email" className={labelClass}>
-                      Email Address
+                      Email address
                     </label>
                     <input
                       id="pb-email"
@@ -252,131 +354,188 @@ export function PreBooking() {
                       type="email"
                       inputMode="email"
                       autoComplete="email"
-                      className={`${fieldClass} ${emailError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                      className={`${fieldClass} ${emailError ? "border-red-700 focus:border-red-700 focus:ring-red-700/20" : ""}`}
                       placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       onBlur={() => markTouched("email")}
                       aria-invalid={!!emailError}
                     />
-                    {emailError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                    {emailError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {emailError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
 
-                  <div className="sm:col-span-1">
+                  <div>
                     <label htmlFor="pb-goal" className={labelClass}>
-                      Fitness Goal
+                      Fitness goal
                     </label>
-                    <select
-                      id="pb-goal"
-                      name="goal"
-                      className={`${fieldClass} ${goalError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                    <Select
                       value={goal}
-                      onChange={(e) => setGoal(e.target.value)}
-                      onBlur={() => markTouched("goal")}
-                      aria-invalid={!!goalError}
+                      onValueChange={(value) => {
+                        setGoal(value);
+                        markTouched("goal");
+                      }}
+                      onOpenChange={(isOpen) => {
+                        if (!isOpen && !goal) markTouched("goal");
+                      }}
                     >
-                      <option value="" disabled>Select your goal</option>
-                      {GOALS.map((g) => (
-                        <option key={g} value={g}>{g}</option>
-                      ))}
-                    </select>
-                    {goalError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                      <SelectTrigger
+                        id="pb-goal"
+                        aria-invalid={!!goalError}
+                        className={`${fieldClass} py-0 focus:ring-2 focus:ring-yale/20 data-[placeholder]:text-steel-accessible ${goalError ? "border-red-700 focus:border-red-700 focus:ring-red-700/20" : ""}`}
+                      >
+                        <SelectValue placeholder="Select your goal" />
+                      </SelectTrigger>
+                      <SelectContent className="rounded-2xl border-[#7d929e]/30 bg-surface text-coffee">
+                        {GOALS.map((g) => (
+                          <SelectItem
+                            key={g}
+                            value={g}
+                            className="cursor-pointer rounded-xl py-2.5 focus:bg-yale focus:text-dust"
+                          >
+                            {g}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {goalError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {goalError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="sm:col-span-1">
-                    <label className={labelClass}>
-                      Preferred Membership
+                {goal === "Other" ? (
+                  <div>
+                    <label htmlFor="pb-custom-goal" className={labelClass}>
+                      Tell us your goal
                     </label>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <input
+                      id="pb-custom-goal"
+                      name="customGoal"
+                      type="text"
+                      className={fieldClass}
+                      placeholder="Describe what you want to train for"
+                      value={customGoal}
+                      onChange={(e) => setCustomGoal(e.target.value)}
+                    />
+                  </div>
+                ) : null}
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <span className={labelClass}>Preferred membership</span>
+                    <div className="grid grid-cols-3 gap-2">
                       {MEMBERSHIPS.map((p) => {
                         const selected = plan === p.tier;
                         return (
                           <button
                             key={p.tier}
                             type="button"
+                            aria-pressed={selected}
                             onClick={() => {
                               setPlan(p.tier);
+                              onPlanChange?.(p.tier);
                               markTouched("plan");
                             }}
-                            className={`flex min-h-[3.25rem] items-center justify-between rounded-md border px-4 text-sm transition-all ${
+                            className={`flex h-12 items-center justify-center rounded-full border px-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
                               selected
-                                ? "border-brand bg-brand/5 text-brand ring-1 ring-brand"
-                                : "border-border bg-background text-foreground hover:border-muted-foreground"
+                                ? "border-yale bg-yale text-dust"
+                                : "border-[#7d929e]/40 bg-[#dbd4cc]/55 text-coffee hover:border-yale"
                             }`}
                           >
                             <span>{p.tier}</span>
-                            {selected && <CheckCircle2 className="size-4" />}
                           </button>
                         );
                       })}
                     </div>
-                    {planError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                    {planError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {planError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
 
-                  <div className="sm:col-span-1">
+                  <div>
                     <label htmlFor="pb-date" className={labelClass}>
-                      Preferred Start Date
+                      Preferred start date
                     </label>
                     <input
                       id="pb-date"
                       name="date"
                       type="date"
                       min={today}
-                      className={`${fieldClass} ${dateError ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+                      className={`${fieldClass} tabular-metrics ${dateError ? "border-red-700 focus:border-red-700 focus:ring-red-700/20" : ""}`}
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       onBlur={() => markTouched("date")}
                       aria-invalid={!!dateError}
                     />
-                    {dateError && (
-                      <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 text-xs text-red-500" aria-live="polite">
+                    {dateError ? (
+                      <p
+                        className="mt-1.5 text-xs font-medium text-red-700"
+                        aria-live="polite"
+                      >
                         {dateError}
-                      </motion.p>
-                    )}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  {status === "error" && (
-                    <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mb-4 rounded-md border border-red-500/50 bg-red-500/10 p-3 text-sm text-red-500">
+                <div className="pt-2">
+                  {status === "error" ? (
+                    <div
+                      role="alert"
+                      className="mb-4 rounded-2xl border border-red-700/40 bg-red-700/10 p-3.5 text-sm font-medium text-red-800"
+                    >
                       {errorMsg}
-                    </motion.div>
-                  )}
+                    </div>
+                  ) : null}
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="grid min-h-[3.5rem] w-full place-items-center rounded-md bg-brand text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all hover:bg-brand-deep disabled:opacity-70 disabled:hover:bg-brand"
+                    className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-goldenrod text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors duration-200 hover:bg-brand-deep disabled:opacity-70"
                   >
                     {status === "loading" ? (
                       <span className="flex items-center gap-2">
-                        <Loader2 className="size-4 animate-spin" /> Processing...
+                        <Loader2
+                          className="size-4 animate-spin"
+                          aria-hidden="true"
+                        />{" "}
+                        Reserving slot...
                       </span>
                     ) : (
-                      "Get the best offers"
+                      <>
+                        <span>Reserve a slot</span>
+                        <ArrowRight
+                          className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </>
                     )}
                   </button>
-                  <p className="mt-3 text-center text-xs text-muted-foreground">
-                    Submit your details → Our team contacts you → Choose your plan → Start training
+                  <p className="mt-3 text-xs text-coffee/75">
+                    We confirm your chosen start date and current studio offer
+                    by phone after submission.
                   </p>
                 </div>
               </form>
             )}
           </div>
-        </Reveal>
+        </LuxuryReveal>
       </div>
     </section>
   );

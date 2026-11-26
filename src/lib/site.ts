@@ -2,7 +2,7 @@ import { media } from "@/lib/media";
 
 export const BRAND = {
   domain: "https://lakzeefitness.com",
-  name: "LAKZEE FITNESS",
+  name: "Lakzee Fitness",
   tagline: "Fitness friend forever",
   founder: "Sakthi Vel",
   email: "zeroonefitness@gmail.com",
@@ -20,10 +20,8 @@ export const BRAND = {
 };
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Programs", href: "#programs" },
-  { label: "Services", href: "#services" },
   { label: "Transformations", href: "#transformations" },
   { label: "Trainers", href: "#trainers" },
   { label: "Gallery", href: "#gallery" },
@@ -33,88 +31,88 @@ export const NAV_LINKS = [
 
 export const MISSION = [
   {
-    title: "Personalized Training",
-    body: "Top-notch fitness training and resources tailored to individual needs and goals.",
+    title: "Personalized training",
+    body: "Coaching blocks and exercise selection tailored directly to your body, schedule, and goals.",
   },
   {
-    title: "Supportive Community",
-    body: "A motivating community that fosters growth, accountability and long-term success.",
+    title: "Supportive community",
+    body: "A steady neighborhood gym culture that keeps you showing up, lifting heavier, and staying accountable.",
   },
   {
-    title: "Health & Mental Wellness",
-    body: "Promoting physical health, mental wellness and a sustainable lifestyle for all.",
+    title: "Health & mental wellness",
+    body: "Training that builds durable energy, stress relief, and habits that last past short challenges.",
   },
   {
-    title: "Modern Fitness Techniques",
-    body: "Leveraging the latest fitness technologies and techniques to ensure optimal results.",
+    title: "Modern coaching methods",
+    body: "Structured progression across free weights, conditioning work, and practical nutrition tracking.",
   },
 ];
 
 export const WHAT_SETS_US_APART = [
   {
-    title: "State-of-the-art equipment",
-    body: "Cutting-edge machines, free weights and advanced workout tools to support every member's journey.",
+    title: "Serious iron & cardio floor",
+    body: "Full free-weight zones, calibrated plate-loaded machines, battle ropes, and commercial cardio lines.",
     image: media["gym-1"],
   },
   {
-    title: "Certified personal trainers",
-    body: "Highly skilled trainers delivering customized routines built around your unique needs.",
+    title: "Certified coaching floor",
+    body: "Trained coaches watching technique, adjusting loads, and building plans around real progress.",
     image: media["cerft"],
   },
   {
-    title: "Innovative programs",
-    body: "Stay ahead of the curve with access to the latest fitness trends, classes and techniques.",
+    title: "Programs for every stage",
+    body: "From beginner conditioning and injury rehab to competitive bodybuilding prep and youth athletics.",
     image: media["gym-9"],
   },
 ];
 
 export const PROGRAMS = [
   {
-    title: "Structured Weight Loss",
-    body: "Progressive fat-loss blocks combining strength, conditioning and diet discipline — tracked week by week.",
+    title: "Structured weight loss",
+    body: "Progressive fat-loss blocks pairing resistance training, conditioning work, and clear weekly nutrition accountability.",
     image: media["gym-6"],
-    meta: "Fat loss · Conditioning",
+    meta: "Fat loss and conditioning",
   },
   {
-    title: "Recovery & Rehabilitation",
-    body: "Low-impact, corrective training that rebuilds mobility and confidence after injury or long layoffs.",
-    image: media["gym-7"],
-    meta: "Mobility · Corrective",
+    title: "Recovery & rehabilitation",
+    body: "Controlled, low-impact strength work designed to restore joint mobility and rebuild confidence after setbacks.",
+    image: media["gym-3"],
+    meta: "Mobility and corrective work",
   },
   {
-    title: "Spinning & Cardio Class",
-    body: "High-energy spin and cardio sessions that build engine, stamina and relentless work capacity.",
+    title: "Spinning & cardio class",
+    body: "High-output spin and interval sessions built to raise cardiovascular endurance and daily stamina.",
     image: media["gym-8"],
-    meta: "Endurance · Group",
+    meta: "Group stamina and intervals",
   },
   {
-    title: "Children & Youth Fitness",
-    body: "Coach-led movement, athleticism and strength foundations designed for young bodies.",
-    image: media["gym-10"],
-    meta: "Athleticism · Coached",
+    title: "Children & youth fitness",
+    body: "Coach-supervised movement, coordination, and athletic strength foundations built safely for younger lifters.",
+    image: media["welcome"],
+    meta: "Youth athleticism",
   },
 ];
 
 export const SERVICES = [
   {
     icon: "heart",
-    title: "Cardio Training",
-    body: "Boost stamina and burn calories on state-of-the-art treadmills, ellipticals and rowing machines.",
+    title: "Cardio training",
+    body: "Build endurance and burn calories on commercial treadmills, ellipticals, spin bikes, and rowing stations.",
   },
   {
     icon: "dumbbell",
-    title: "Strength & Weight Training",
-    body: "Build muscle and endurance with free weights, resistance machines and functional training zones.",
+    title: "Strength & weights",
+    body: "Add lean muscle and functional power across free weights, squat racks, cables, and pin-loaded machines.",
   },
   {
     icon: "users",
-    title: "Group Fitness Classes",
-    body: "Stay motivated with fun, energizing group workouts like Zumba, yoga and HIIT sessions.",
+    title: "Group fitness classes",
+    body: "Train alongside others in high-energy Zumba, mobility, and interval conditioning sessions.",
   },
   {
     icon: "target",
-    title: "Personalized Training",
-    body: "Work one-on-one with certified personal trainers on a fitness plan tailored just for you.",
+    title: "One-on-one coaching",
+    body: "Follow a tailored program with a certified Lakzee coach guiding reps, recovery, and nutrition.",
   },
 ] as const;
 
@@ -132,16 +130,16 @@ export const TRANSFORMATIONS: {
 }[] = [
   {
     id: "f1",
-    name: "Online Client",
+    name: "Women's online coaching",
     category: "women",
     mode: "online",
-    note: "Before 85kg → After 64kg",
+    note: "85 kg down to 64 kg",
     before: media["f1-before"],
     after: media["f1-after"],
   },
   {
     id: "f2",
-    name: "Online Client",
+    name: "Women's fat-loss block",
     category: "women",
     mode: "online",
     note: "Structured weight loss plan",
@@ -150,7 +148,7 @@ export const TRANSFORMATIONS: {
   },
   {
     id: "f3",
-    name: "Online Client",
+    name: "Nutrition & strength",
     category: "women",
     mode: "online",
     note: "Guided nutrition & training",
@@ -159,106 +157,104 @@ export const TRANSFORMATIONS: {
   },
   {
     id: "m1",
-    name: "Online Client",
+    name: "Body recomposition",
     category: "men",
     mode: "online",
-    note: "Fat loss & recomposition",
+    note: "Fat loss & lean muscle retention",
     before: media["m1-before"],
     after: media["m1-after"],
   },
   {
     id: "m2",
-    name: "Online Client",
+    name: "120-day coaching block",
     category: "men",
     mode: "online",
-    note: "Day 1 → Day 120",
+    note: "Day 1 to day 120",
     before: media["m2-before"],
     after: media["m2-after"],
   },
   {
     id: "m3",
-    name: "Online Client",
+    name: "Four-month conditioning",
     category: "men",
     mode: "online",
-    note: "Month 1 → Month 4",
+    note: "Month 1 to month 4",
     before: media["m3-before"],
     after: media["m3-after"],
   },
   {
     id: "m4",
-    name: "Online Client",
+    name: "60-day cut",
     category: "men",
     mode: "online",
-    note: "60 days · 90kg → 79kg",
+    note: "60 days, 90 kg down to 79 kg",
     before: media["m4-before"],
     after: media["m4-after"],
   },
   {
     id: "m5",
-    name: "Online Client",
+    name: "Lean-out coaching",
     category: "men",
     mode: "online",
-    note: "Lean-out transformation",
+    note: "Waist reduction & muscle definition",
     before: media["m5-before"],
     after: media["m5-after"],
-  }
+  },
 ];
 
 export const TRAINERS = [
   {
     name: "Bhuvana",
-    role: "Women's Fitness Coach",
-    bio: "Guides women through strength foundations and confident, sustainable training.",
-    specialization: "Strength foundations · Women's training",
+    role: "Women's fitness coach",
+    bio: "Guides women through strength foundations, form confidence, and sustainable routines.",
+    specialization: "Strength foundations, women's training",
     image: media["trainer-bhuvana"],
   },
   {
     name: "Sakthi",
-    role: "Founder & Head Coach",
-    bio: "Builds the personalized programming and discipline behind every Lakzee transformation.",
-    specialization: "Personalized programming · Physique",
+    role: "Founder & head coach",
+    bio: "Leads individualized programming and long-term body transformation across the studio.",
+    specialization: "Personalized programming, physique",
     image: media["trainer-sakthi"],
   },
   {
     name: "Vijay",
-    role: "Physique & Competition Coach",
-    bio: "Competitive stage athlete coaching contest prep, conditioning and posing.",
-    specialization: "Bodybuilding · Contest prep",
+    role: "Physique & competition coach",
+    bio: "Competitive stage athlete coaching contest prep, conditioning peaks, and stage posing.",
+    specialization: "Bodybuilding, contest prep",
     image: media["trainer-vijay"],
   },
   {
     name: "Dhanush",
-    role: "Strength & Conditioning Coach",
-    bio: "Drives strength progression, conditioning circuits and youth athleticism.",
-    specialization: "Conditioning · Youth fitness",
+    role: "Strength & conditioning coach",
+    bio: "Drives progressive overload, metabolic circuits, and youth athletic fundamentals.",
+    specialization: "Conditioning, youth fitness",
     image: media["trainer-dhanush"],
   },
 ];
 
 export const WHY_CHOOSE = [
-  "Welcoming, motivating environment for every fitness level",
-  "Certified expert trainers guiding every step",
-  "Personalized guidance built around your goals",
-  "Free weights, resistance machines and strength zones",
-  "State-of-the-art cardio equipment",
-  "Group fitness from yoga to high-intensity intervals",
-  "A transformation-focused coaching approach",
+  "Welcoming training environment for beginners and experienced lifters",
+  "Certified coaches supervising form and weekly progression",
+  "Structured routines built around your schedule and body goals",
+  "Full free weights, racks, cables, and resistance machines",
+  "Commercial cardio equipment for endurance and fat-loss work",
+  "Energizing group classes spanning spin, HIIT, yoga, and Zumba",
 ];
 
 export const STATS = [
-  { value: 5, suffix: "+", label: "Certificates we hold" },
+  { value: 5, suffix: "+", label: "Coaching certifications" },
   { value: 50, suffix: "+", label: "Completed challenges" },
 ];
 
 export const MEMBERSHIPS = [
   {
     tier: "Basic",
-    price: "$--",
-    period: "/month",
-    summary: "Full gym floor access to train on your own schedule.",
+    rateNote: "Studio rate on visit or call",
+    summary: "Complete access to the gym floor on your own daily schedule.",
     features: [
       "Open gym floor access",
-      "Cardio equipment",
+      "Full cardio line",
       "Free weights & machines",
       "Locker access",
     ],
@@ -266,9 +262,8 @@ export const MEMBERSHIPS = [
   },
   {
     tier: "Premium",
-    price: "$--",
-    period: "/month",
-    summary: "Coached programming plus group classes for faster progress.",
+    rateNote: "Studio rate on visit or call",
+    summary: "Structured programming plus group sessions for steady momentum.",
     features: [
       "Everything in Basic",
       "Group fitness classes",
@@ -279,41 +274,54 @@ export const MEMBERSHIPS = [
   },
   {
     tier: "VIP",
-    price: "$--",
-    period: "/month",
-    summary: "One-on-one personal training with full accountability.",
+    rateNote: "Studio rate on visit or call",
+    summary:
+      "Dedicated one-on-one coaching with full training and diet support.",
     features: [
       "Everything in Premium",
       "One-on-one personal training",
       "Personalized nutrition guidance",
-      "Priority scheduling",
+      "Priority training slots",
     ],
     featured: false,
   },
 ];
 
 export const GALLERY = [
-  { src: media["gym-1"], alt: "Lakzee Fitness gym floor with dumbbells and machines" },
+  {
+    src: media["gym-1"],
+    alt: "Lakzee Fitness gym floor with dumbbells and machines",
+  },
   { src: media["gym-2"], alt: "Strength training area with benches and racks" },
   { src: media["gym-3"], alt: "Cable machines and free weight zone" },
-  { src: media["gym-4"], alt: "Treadmill and cardio equipment at Lakzee Fitness" },
-  { src: media["gym-5"], alt: "Weight benches and rubber flooring in the studio" },
+  {
+    src: media["gym-4"],
+    alt: "Treadmill and cardio equipment at Lakzee Fitness",
+  },
+  {
+    src: media["gym-5"],
+    alt: "Weight benches and rubber flooring in the studio",
+  },
   { src: media["gym-6"], alt: "Treadmill row inside the gym" },
-  { src: media["gym-7"], alt: "Resistance machine in the strength zone" },
   { src: media["gym-8"], alt: "Spin bikes for cardio classes" },
   { src: media["gym-9"], alt: "Functional training equipment" },
-  { src: media["gym-10"], alt: "Member training on the gym floor" },
-  { src: media["gym-11"], alt: "Members and trainers at Lakzee Fitness" },
-  { src: media["gym-12"], alt: "Trainer on the Lakzee Fitness gym floor" },
-  { src: media["comp-1"], alt: "Lakzee athlete posing at a bodybuilding stage" },
+  { src: media["welcome"], alt: "Two members training with a medicine ball" },
+  { src: media["rope"], alt: "Athlete training with battle ropes" },
+  {
+    src: media["comp-1"],
+    alt: "Lakzee athlete posing at a bodybuilding stage",
+  },
   { src: media["comp-2"], alt: "Athlete flexing during a physique session" },
   { src: media["comp-3"], alt: "Conditioned physique of a Lakzee athlete" },
   { src: media["comp-4"], alt: "Athlete posing in the studio" },
   { src: media["comp-5"], alt: "Bodybuilding competition podium moment" },
   { src: media["comp-6"], alt: "Stage physique at a bodybuilding contest" },
-  { src: media["welcome"], alt: "Two members training with a medicine ball" },
-  { src: media["rope"], alt: "Athlete training with battle ropes" },
+  { src: media["gym-11"], alt: "Members and trainers at Lakzee Fitness" },
+  { src: media["gym-7"], alt: "Resistance machine in the strength zone" },
+  { src: media["gym-10"], alt: "Member training on the gym floor" },
+  { src: media["gym-12"], alt: "Trainer on the Lakzee Fitness gym floor" },
 ];
+
 export const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",

@@ -1,19 +1,28 @@
-import { useCallback, useEffect, useState, useRef } from "react";
-import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, X, ArrowRight } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/site/Reveal";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GALLERY } from "@/lib/site";
+import { SectionHeader } from "@/components/site/LuxuryPrimitives";
+
+const INITIAL_COUNT = 8;
+
+const BENTO_SPANS: Record<number, string> = {
+  0: "md:col-span-2 md:row-span-2",
+  5: "md:col-span-2",
+};
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
-  const ref = useRef<HTMLElement>(null);
+  const [showAll, setShowAll] = useState(false);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const yDecor = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 25, reduce ? 0 : -25]);
+
+  const items = showAll ? GALLERY : GALLERY.slice(0, INITIAL_COUNT);
 
   const step = useCallback((dir: number) => {
     setOpen((current) =>
-      current === null ? current : (current + dir + GALLERY.length) % GALLERY.length,
+      current === null
+        ? current
+        : (current + dir + GALLERY.length) % GALLERY.length,
     );
   }, []);
 
@@ -35,69 +44,81 @@ export function Gallery() {
   const current = open === null ? null : GALLERY[open];
 
   return (
-    <section ref={ref} id="gallery" className="relative border-t border-border bg-background py-24 lg:py-32 overflow-hidden">
-      <motion.div
-        style={{ y: yDecor }}
-        className="stripe-brand absolute left-0 top-1/4 hidden h-64 w-32 -skew-y-12 opacity-10 lg:block"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-[1400px] px-5 lg:px-16 z-10">
-        <SectionHeading
-          eyebrow="Inside the studio"
-          title="The Lakzee"
-          accent="floor"
-          body="Equipment, training, cardio, strength, members and coaches — a look inside Lakzee Fitness."
+    <section
+      id="gallery"
+      className="border-t border-[#7d929e]/30 bg-dust py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <SectionHeader
+          eyebrow="Kunjandiyur, Mettur Dam"
+          title="Inside the Mettur Dam floor"
+          description="Free weights, racks, cardio zones, and stage athletes photographed inside the studio. Click any photo to inspect full size."
         />
 
-        <div className="mt-14 columns-2 gap-4 md:columns-3 xl:columns-4 [&>*]:mb-4">
-          {GALLERY.map((item, i) => (
-            <Reveal key={item.src} delay={0.02 * i} y={16}>
+        <div className="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 sm:auto-rows-[240px] md:grid-cols-4">
+          {items.map((item, i) => {
+            const spanClass = BENTO_SPANS[i] ?? "";
+            return (
               <button
+                key={item.src}
                 type="button"
                 onClick={() => setOpen(i)}
-                aria-label={`Open image: ${item.alt}`}
-                className="group relative block w-full overflow-hidden border border-border bg-surface"
+                aria-label={`View photo: ${item.alt}`}
+                className={`group relative overflow-hidden rounded-3xl border border-[#7d929e]/25 bg-surface text-left ${spanClass}`}
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className="w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                  className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <span
-                  className="absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100"
                   aria-hidden="true"
-                />
-                <div className="absolute inset-0 grid place-items-center opacity-0 translate-y-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:translate-y-0" aria-hidden="true">
-                  <span className="font-sans text-brand font-bold tracking-[0.2em] text-sm flex items-center gap-2">
-                    VIEW <ArrowRight className="size-4" />
+                  className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f3b59]/90 via-[#0f3b59]/45 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                >
+                  <span className="micro-label block truncate text-dust">
+                    {item.alt}
                   </span>
-                </div>
+                </span>
               </button>
-            </Reveal>
-          ))}
+            );
+          })}
         </div>
+
+        {GALLERY.length > INITIAL_COUNT ? (
+          <div className="mt-10 flex justify-start">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="min-h-11 rounded-full border border-yale bg-transparent px-7 text-xs font-semibold uppercase tracking-[0.16em] text-yale transition-colors duration-200 hover:border-goldenrod hover:bg-goldenrod hover:text-yale"
+            >
+              {showAll
+                ? "Show fewer photos"
+                : `Show all ${GALLERY.length} studio photos`}
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <AnimatePresence>
-        {current ? (
+        {current && open !== null ? (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Image viewer"
-            initial={{ opacity: 0 }}
+            aria-label="Studio photo viewer"
+            initial={reduce ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] grid place-items-center bg-background/97 p-4"
+            exit={reduce ? { opacity: 1 } : { opacity: 0 }}
+            className="fixed inset-0 z-[70] grid place-items-center bg-yale/95 p-4 backdrop-blur-md"
             onClick={() => setOpen(null)}
           >
             <button
               type="button"
               onClick={() => setOpen(null)}
               aria-label="Close image viewer"
-              className="absolute right-4 top-4 grid size-12 place-items-center border border-border text-foreground hover:border-brand hover:text-brand"
+              className="absolute right-4 top-4 grid size-12 place-items-center rounded-full border border-[#7d929e]/40 bg-yale text-dust transition-colors hover:border-goldenrod hover:text-goldenrod"
             >
-              <X className="size-5" aria-hidden="true" />
+              <X className="size-5 stroke-[1.75]" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -106,9 +127,12 @@ export function Gallery() {
                 step(-1);
               }}
               aria-label="Previous image"
-              className="absolute left-3 grid size-12 place-items-center border border-border text-foreground hover:border-brand hover:text-brand"
+              className="absolute left-3 grid size-12 place-items-center rounded-full border border-[#7d929e]/40 bg-yale text-dust transition-colors hover:border-goldenrod hover:text-goldenrod"
             >
-              <ChevronLeft className="size-5" aria-hidden="true" />
+              <ChevronLeft
+                className="size-5 stroke-[1.75]"
+                aria-hidden="true"
+              />
             </button>
             <button
               type="button"
@@ -117,23 +141,26 @@ export function Gallery() {
                 step(1);
               }}
               aria-label="Next image"
-              className="absolute right-3 grid size-12 place-items-center border border-border text-foreground hover:border-brand hover:text-brand"
+              className="absolute right-3 grid size-12 place-items-center rounded-full border border-[#7d929e]/40 bg-yale text-dust transition-colors hover:border-goldenrod hover:text-goldenrod"
             >
-              <ChevronRight className="size-5" aria-hidden="true" />
+              <ChevronRight
+                className="size-5 stroke-[1.75]"
+                aria-hidden="true"
+              />
             </button>
-            <motion.img
+            <img
               key={current.src}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
               src={current.src}
               alt={current.alt}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[82svh] w-auto max-w-[92vw] object-contain"
+              className="max-h-[78svh] w-auto max-w-[90vw] rounded-3xl border border-[#7d929e]/30 object-contain"
             />
-            <p className="absolute bottom-6 max-w-[80vw] text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              {current.alt}
-            </p>
+            <div className="absolute bottom-5 max-w-[85vw] text-center">
+              <p className="text-sm text-dust">{current.alt}</p>
+              <p className="micro-label tabular-metrics mt-1 text-steel">
+                Photo {open + 1} of {GALLERY.length}
+              </p>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

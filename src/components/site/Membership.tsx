@@ -1,65 +1,178 @@
-import { Check } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/site/Reveal";
-import { AmbientGlow } from "@/components/site/AmbientGlow";
+import { ArrowRight, Check } from "lucide-react";
 import { MEMBERSHIPS } from "@/lib/site";
+import {
+  LuxuryReveal,
+  NotchedCard,
+  SectionHeader,
+} from "@/components/site/LuxuryPrimitives";
 
-export function Membership() {
+export function Membership({
+  selectedPlan,
+  onSelectPlan,
+}: {
+  selectedPlan?: string;
+  onSelectPlan?: (plan: string) => void;
+}) {
   return (
-    <section id="membership" className="relative z-0 overflow-hidden bg-surface py-24 lg:py-32">
-      <AmbientGlow delay={0.6} className="right-[-15%] top-[-10%]" />
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 lg:px-16">
-        <SectionHeading
-          eyebrow="Membership packages"
-          title="Pick your"
-          accent="commitment"
-          body="Pricing is confirmed at the studio — reserve your slot now and our team shares the current offer for your chosen package."
+    <section
+      id="membership"
+      className="border-t border-[#7d929e]/30 bg-dust py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <SectionHeader
+          eyebrow="Lakzee Fitness"
+          title="Membership plans"
+          description="Choose a tier below to pre-select it in the booking form. Current studio rates and offers are confirmed directly when our team calls you back."
         />
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
-          {MEMBERSHIPS.map((plan, i) => (
-            <Reveal key={plan.tier} delay={0.08 * i}>
-              <article
-                className={`relative flex h-full flex-col p-8 transition-transform duration-300 hover:-translate-y-1 ${
-                  plan.featured
-                    ? "border-2 border-brand bg-background"
-                    : "border border-border bg-background"
-                }`}
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {MEMBERSHIPS.map((plan, idx) => {
+            const isSelected = selectedPlan === plan.tier;
+
+            if (plan.featured) {
+              return (
+                <LuxuryReveal
+                  key={plan.tier}
+                  delay={0.07 * idx}
+                  className="h-full"
+                >
+                  <NotchedCard
+                    badge="Most popular"
+                    notchBg="#dbd4cc"
+                    surfaceClass="bg-yale text-dust"
+                    badgeClass="bg-goldenrod text-yale"
+                    className={`flex h-full flex-col transition-all duration-300 ${
+                      isSelected
+                        ? "ring-2 ring-goldenrod ring-offset-2 ring-offset-dust"
+                        : ""
+                    }`}
+                  >
+                    <div>
+                      <h3 className="text-4xl font-normal tracking-tight text-dust sm:text-5xl">
+                        {plan.tier}
+                      </h3>
+                      <p className="micro-label mt-2.5 text-steel">
+                        {plan.rateNote}
+                      </p>
+                    </div>
+
+                    <p className="mt-5 text-sm leading-relaxed text-dust/80">
+                      {plan.summary}
+                    </p>
+
+                    <div
+                      className="my-7 h-px bg-[#7d929e]/30"
+                      aria-hidden="true"
+                    />
+
+                    <ul className="grid flex-1 gap-3.5">
+                      {plan.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-3 text-sm text-dust"
+                        >
+                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-goldenrod text-yale">
+                            <Check
+                              className="size-3 stroke-[2.25]"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href="#prebooking"
+                      onClick={() => onSelectPlan?.(plan.tier)}
+                      className="group mt-9 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors duration-200 hover:bg-brand-deep"
+                    >
+                      <span>
+                        {isSelected
+                          ? `${plan.tier} selected`
+                          : `Select ${plan.tier}`}
+                      </span>
+                      <ArrowRight
+                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </NotchedCard>
+                </LuxuryReveal>
+              );
+            }
+
+            return (
+              <LuxuryReveal
+                key={plan.tier}
+                delay={0.07 * idx}
+                className="h-full"
               >
-                {plan.featured ? (
-                  <span className="absolute -top-3 left-8 bg-brand px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-primary-foreground">
-                    Most popular
-                  </span>
-                ) : null}
-                <h3 className="text-3xl text-foreground">{plan.tier}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{plan.summary}</p>
-                <p className="mt-7 flex items-end gap-1">
-                  <span className="display text-6xl text-brand">{plan.price}</span>
-                  <span className="pb-2 text-sm text-muted-foreground">{plan.period}</span>
-                </p>
-                <p className="mt-1 text-[0.66rem] uppercase tracking-[0.18em] text-muted-foreground">
-                  Pricing available on request
-                </p>
-                <ul className="mt-7 grid gap-3 border-t border-border pt-6">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#prebooking"
-                  className={`mt-8 grid min-h-13 place-items-center text-sm font-bold uppercase tracking-[0.18em] transition-colors duration-200 ${
-                    plan.featured
-                      ? "bg-brand text-primary-foreground hover:bg-brand-deep"
-                      : "border border-border text-foreground hover:border-brand hover:text-brand"
+                <article
+                  className={`flex h-full flex-col rounded-[28px] border p-8 transition-colors duration-300 md:p-10 ${
+                    isSelected
+                      ? "border-yale bg-surface ring-2 ring-yale/25"
+                      : "border-[#7d929e]/25 bg-surface hover:border-yale/45"
                   }`}
                 >
-                  Join now
-                </a>
-              </article>
-            </Reveal>
-          ))}
+                  <div>
+                    <h3 className="text-4xl font-normal tracking-tight text-coffee sm:text-5xl">
+                      {plan.tier}
+                    </h3>
+                    <p className="micro-label mt-2.5 text-steel-accessible">
+                      {plan.rateNote}
+                    </p>
+                  </div>
+
+                  <p className="mt-5 text-sm leading-relaxed text-coffee/80">
+                    {plan.summary}
+                  </p>
+
+                  <div
+                    className="my-7 h-px bg-[#7d929e]/30"
+                    aria-hidden="true"
+                  />
+
+                  <ul className="grid flex-1 gap-3.5">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-coffee"
+                      >
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-yale text-dust">
+                          <Check
+                            className="size-3 stroke-[2.25]"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href="#prebooking"
+                    onClick={() => onSelectPlan?.(plan.tier)}
+                    className={`group mt-9 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-200 ${
+                      isSelected
+                        ? "bg-goldenrod text-yale hover:bg-brand-deep"
+                        : "border border-yale bg-transparent text-yale hover:border-goldenrod hover:bg-goldenrod hover:text-yale"
+                    }`}
+                  >
+                    <span>
+                      {isSelected
+                        ? `${plan.tier} selected`
+                        : `Select ${plan.tier}`}
+                    </span>
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </article>
+              </LuxuryReveal>
+            );
+          })}
         </div>
       </div>
     </section>

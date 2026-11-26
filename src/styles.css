@@ -5,22 +5,30 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * LAKZEE FITNESS design system.
- * Black + yellow hardcore fitness identity. All colors are oklch tokens.
+ * LAKZEE FITNESS — Swiss-Minimalist 5-Color Architectural Design System.
+ * Yale Blue (#0f3b59), Dust Grey (#dbd4cc), Dark Coffee (#3e251e),
+ * Cool Steel (#7d929e), Goldenrod (#dba12c), plus warm elevated card tint (#e6e0d8).
  */
 
 @theme inline {
-  --radius-sm: 0px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 6px;
-  --radius-4xl: 8px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
 
-  --font-display: "Anton", "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-script: "Great Vibes", cursive;
+  --font-display:
+    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-yale: var(--yale);
+  --color-dust: var(--dust);
+  --color-coffee: var(--coffee);
+  --color-steel: var(--steel);
+  --color-steel-accessible: var(--steel-accessible);
+  --color-goldenrod: var(--goldenrod);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,61 +55,45 @@
   --color-ink: var(--ink);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-chart-1: var(--brand);
-  --color-chart-2: var(--brand-deep);
-  --color-chart-3: var(--muted-foreground);
-  --color-chart-4: var(--foreground);
-  --color-chart-5: var(--surface-2);
-  --color-sidebar: var(--surface);
-  --color-sidebar-foreground: var(--foreground);
-  --color-sidebar-primary: var(--brand);
-  --color-sidebar-primary-foreground: var(--ink);
-  --color-sidebar-accent: var(--surface-2);
-  --color-sidebar-accent-foreground: var(--foreground);
-  --color-sidebar-border: var(--border);
-  --color-sidebar-ring: var(--brand);
 }
 
 :root {
-  --radius: 0px;
+  --radius: 24px;
 
-  --ink: #050505;
-  --background: #050505;
-  --surface: #151515;
-  --surface-2: #222222;
-  --foreground: #FFFFFF;
+  --yale: #0f3b59;
+  --dust: #dbd4cc;
+  --coffee: #3e251e;
+  --steel: #7d929e;
+  --steel-accessible: #4c5d67;
+  --goldenrod: #dba12c;
 
-  --brand: #FFD21C;
-  --brand-deep: #C99A00;
+  --ink: #3e251e;
+  --background: #dbd4cc;
+  --surface: #e6e0d8;
+  --surface-2: #ede8e1;
+  --foreground: #3e251e;
 
-  --card: #151515;
-  --card-foreground: #FFFFFF;
-  --popover: #151515;
-  --popover-foreground: #FFFFFF;
+  --brand: #dba12c;
+  --brand-deep: #c48d1f;
 
-  --primary: #FFD21C;
-  --primary-foreground: #050505;
-  --secondary: #151515;
-  --secondary-foreground: #FFFFFF;
-  --muted: #151515;
-  --muted-foreground: #A3A3A3;
-  --accent: #FFD21C;
-  --accent-foreground: #050505;
-  --destructive: oklch(0.61 0.22 27);
-  --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 210, 28, 0.25);
-  --input: rgba(255, 255, 255, 0.16);
-  --ring: #FFD21C;
+  --card: #e6e0d8;
+  --card-foreground: #3e251e;
+  --popover: #e6e0d8;
+  --popover-foreground: #3e251e;
 
-  --gradient-brand: linear-gradient(135deg, #FFD21C 0%, #C99A00 100%);
-  --gradient-fade: linear-gradient(90deg, rgba(5,5,5,0.95), rgba(5,5,5,0.45), rgba(5,5,5,0.15));
-  --shadow-brand: 0 10px 40px rgba(255, 210, 28, 0.10);
-  --shadow-hard: 0 24px 60px -30px rgba(0, 0, 0, 0.90);
-}
-
-.dark {
-  --background: #050505;
-  --foreground: #FFFFFF;
+  --primary: #dba12c;
+  --primary-foreground: #0f3b59;
+  --secondary: #0f3b59;
+  --secondary-foreground: #dbd4cc;
+  --muted: #e6e0d8;
+  --muted-foreground: #4c5d67;
+  --accent: #dba12c;
+  --accent-foreground: #0f3b59;
+  --destructive: #b91c1c;
+  --destructive-foreground: #dbd4cc;
+  --border: rgba(125, 146, 158, 0.28);
+  --input: rgba(125, 146, 158, 0.35);
+  --ring: #0f3b59;
 }
 
 @layer base {
@@ -111,6 +103,28 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: #7d929e #dbd4cc;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #dbd4cc;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #7d929e;
+    border-radius: 9999px;
+    border: 2px solid #dbd4cc;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0f3b59;
   }
 
   body {
@@ -118,6 +132,8 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1,
@@ -125,97 +141,32 @@
   h3,
   .display {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
-    line-height: 0.92;
-    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.03;
   }
 
   ::selection {
-    background: var(--brand);
-    color: var(--ink);
+    background: #dba12c;
+    color: #0f3b59;
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 2px solid #0f3b59;
     outline-offset: 3px;
   }
 }
 
-@utility text-balance-tight {
-  text-wrap: balance;
+@utility tabular-metrics {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Vertical LAKZEE FITNESS brand typography */
-@utility brand-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: var(--font-display);
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-}
-
-/* Angled image container inspired by the brand deck's diagonal cuts */
-@utility clip-angle {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), calc(100% - 2.5rem) 100%, 0 100%);
-}
-
-@utility clip-angle-tl {
-  clip-path: polygon(2.5rem 0, 100% 0, 100% 100%, 0 100%, 0 2.5rem);
-}
-
-@utility clip-slash {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%);
-}
-
-/* Yellow chevron / diagonal stripe texture */
-@utility stripe-brand {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--brand) 0px,
-    var(--brand) 6px,
-    transparent 6px,
-    transparent 14px
-  );
-}
-
-@utility stripe-outline {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    oklch(0.882 0.176 96.2 / 55%) 0px,
-    oklch(0.882 0.176 96.2 / 55%) 2px,
-    transparent 2px,
-    transparent 12px
-  );
-}
-
-/* Subtle film grain / noise texture over dark sections */
-@utility texture-grain {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.28;
-    background-image: radial-gradient(
-        oklch(1 0 0 / 5%) 1px,
-        transparent 1px
-      );
-    background-size: 3px 3px;
-  }
-}
-
-@utility eyebrow {
+@utility micro-label {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--brand);
-}
-
-@utility hero-scrim {
-  background: var(--gradient-fade);
 }
 
 @utility link-underline {
@@ -225,12 +176,12 @@
     position: absolute;
     left: 0;
     bottom: -4px;
-    height: 2px;
+    height: 1.5px;
     width: 100%;
-    background: var(--brand);
+    background: #dba12c;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   &:hover::after {
     transform: scaleX(1);

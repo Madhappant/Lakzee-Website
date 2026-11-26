@@ -1,26 +1,23 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { Welcome } from "@/components/site/Welcome";
-import { Founder } from "@/components/site/Founder";
-import { VisionMission } from "@/components/site/VisionMission";
-import { WhoWeAre } from "@/components/site/WhoWeAre";
-import { Programs } from "@/components/site/Programs";
-import { Services } from "@/components/site/Services";
+import { StudioStory } from "@/components/site/StudioStory";
+import { ProgramsServices } from "@/components/site/ProgramsServices";
 import { Transformations } from "@/components/site/Transformations";
 import { TrainerSection } from "@/components/site/TrainerSection";
-import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-import { Membership } from "@/components/site/Membership";
 import { Gallery } from "@/components/site/Gallery";
+import { Membership } from "@/components/site/Membership";
 import { PreBooking } from "@/components/site/PreBooking";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { STRUCTURED_DATA } from "@/lib/site";
 
-const TITLE = "Lakzee Fitness | Premium Gym & Personal Training, Mettur Dam";
+const TITLE =
+  "Lakzee Fitness | Strength & Personal Training Studio, Mettur Dam";
 const DESCRIPTION =
-  "Lakzee Fitness Studio in Mettur Dam: expert personal training, strength, cardio and weight-loss programs, real member transformations and flexible memberships.";
+  "Lakzee Fitness Studio in Mettur Dam: coached strength training, structured fat loss, client transformations, and flexible studio memberships.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,24 +40,29 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [selectedPlan, setSelectedPlan] = useState("");
+  const [selectedGoal, setSelectedGoal] = useState("");
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
         <Hero />
-        <Welcome />
-        <Founder />
-        <VisionMission />
-        <WhoWeAre />
-        <Programs />
-        <Services />
+        <StudioStory />
+        <ProgramsServices onSelectGoal={setSelectedGoal} />
         <Transformations />
         <TrainerSection />
-        <WhyChooseUs />
-        <Membership />
         <Gallery />
+        <Membership
+          selectedPlan={selectedPlan}
+          onSelectPlan={setSelectedPlan}
+        />
+        <PreBooking
+          selectedPlan={selectedPlan}
+          selectedGoal={selectedGoal}
+          onPlanChange={setSelectedPlan}
+        />
         <Contact />
-        <PreBooking />
       </main>
       <Footer />
     </div>

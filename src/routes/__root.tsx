@@ -12,24 +12,24 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { BRAND, STRUCTURED_DATA } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+      <div className="max-w-md text-left">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold tracking-[0.18em] uppercase text-foreground">KEEP MOVING.</h2>
+        <h2 className="mt-4 text-3xl text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for couldn't be found.
+          The page you are looking for is not here. Return to the main studio
+          page to explore programs or book a visit.
         </p>
         <div className="mt-8">
           <Link
             to="/"
-            className="grid min-h-14 place-items-center bg-brand px-6 text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-brand-deep"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-7 text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors hover:bg-brand-deep"
           >
-            [ BACK TO HOME ]
+            Back to home
           </Link>
         </div>
       </div>
@@ -46,33 +46,34 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-[0.18em] uppercase text-foreground">
-          KEEP MOVING.
+      <div className="max-w-md text-left">
+        <h1 className="text-3xl font-bold text-foreground">
+          Something went wrong
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page couldn't load right now. You can try refreshing or head back home.
+          The page could not load right now. Try reloading or return to the home
+          page.
         </p>
-        <div className="mt-4 text-left text-xs text-red-500 overflow-auto max-h-40 bg-red-500/10 p-2 rounded">
+        <div className="mt-4 max-h-40 overflow-auto rounded-md border border-red-500/30 bg-red-500/10 p-3 text-left text-xs text-red-400">
           <strong>Error:</strong> {error.message}
           <br />
           <pre>{error.stack}</pre>
         </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex flex-wrap gap-4">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="grid min-h-14 place-items-center border border-border bg-background px-6 text-sm font-bold uppercase tracking-[0.18em] text-foreground transition-colors hover:border-brand hover:text-brand"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-yale bg-surface px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors hover:bg-yale hover:text-dust"
           >
             Try again
           </button>
           <a
             href="/"
-            className="grid min-h-14 place-items-center bg-brand px-6 text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-brand-deep"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-7 text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors hover:bg-brand-deep"
           >
-            [ BACK TO HOME ]
+            Back to home
           </a>
         </div>
       </div>
@@ -80,54 +81,58 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lakzee Fitness Studio" },
-      {
-        name: "description",
-        content: "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
-      },
-      { name: "author", content: "Lakzee Fitness" },
-      { property: "og:title", content: "Lakzee Fitness Studio" },
-      {
-        property: "og:description",
-        content: "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: `${BRAND.domain}/og-image.jpg` },
-      { property: "og:url", content: BRAND.domain },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: BRAND.domain },
-      {
-        rel: "preconnect",
-        href: "https://fonts.googleapis.com",
-      },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous" as const,
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    head: () => ({
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: "Lakzee Fitness Studio" },
+        {
+          name: "description",
+          content:
+            "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
+        },
+        { name: "author", content: "Lakzee Fitness" },
+        { property: "og:title", content: "Lakzee Fitness Studio" },
+        {
+          property: "og:description",
+          content:
+            "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: `${BRAND.domain}/og-image.jpg` },
+        { property: "og:url", content: BRAND.domain },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "canonical", href: BRAND.domain },
+        {
+          rel: "preconnect",
+          href: "https://fonts.googleapis.com",
+        },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossOrigin: "anonymous" as const,
+        },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+        },
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/favicon.png", type: "image/png" },
+      ],
+    }),
+    shellComponent: RootShell,
+    component: RootComponent,
+    notFoundComponent: NotFoundComponent,
+    errorComponent: ErrorComponent,
+  },
+);
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -136,7 +141,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <ScrollProgress />
         {children}
         <ScrollRestoration />
         <script

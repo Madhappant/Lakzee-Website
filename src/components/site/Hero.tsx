@@ -1,118 +1,115 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { media } from "@/lib/media";
-import { BRAND } from "@/lib/site";
-import { AnimatedHeading } from "@/components/site/Reveal";
+import { BRAND, STATS } from "@/lib/site";
 
 export function Hero() {
   const reduce = useReducedMotion();
 
-  const { scrollYProgress } = useScroll();
-  const yDecor = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 30]);
-
   return (
     <section
       id="home"
-      aria-label="Lakzee Fitness introduction"
-      className="texture-grain relative flex min-h-svh items-center overflow-hidden bg-background"
+      aria-label="Lakzee Fitness studio introduction"
+      className="bg-dust px-4 pt-24 pb-10 sm:px-6 lg:px-10 lg:pt-28 lg:pb-14"
     >
-      <motion.div
-        className="absolute inset-0 size-full"
-        initial={{ scale: 1 }}
-        animate={{ scale: reduce ? 1 : 1.06 }}
-        transition={{ duration: 10, delay: 1.5, ease: "linear" }}
-      >
-        <img
-          src={media.hero}
-          alt="Athlete training with battle ropes in a dark gym"
-          width={1920}
-          height={1088}
-          className="size-full object-cover object-[70%_center]"
+      <div className="relative mx-auto flex min-h-[82svh] max-w-[1440px] flex-col justify-end overflow-hidden rounded-3xl bg-yale">
+        <motion.div
+          className="pointer-events-none absolute inset-0"
+          initial={reduce ? false : { scale: 1.04 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden="true"
+        >
+          <img
+            src={media.hero}
+            alt="Athlete training with battle ropes on the Lakzee Fitness floor"
+            width={1920}
+            height={1088}
+            className="size-full object-cover object-[72%_center] opacity-85"
+          />
+        </motion.div>
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f3b59] via-[#0f3b59]/75 to-[#0f3b59]/30"
+          aria-hidden="true"
         />
-      </motion.div>
-      <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f3b59]/95 via-[#0f3b59]/60 to-transparent"
+          aria-hidden="true"
+        />
 
-      <div
-        className="stripe-outline absolute bottom-0 left-[46%] hidden h-[70%] w-40 -skew-x-12 opacity-70 lg:block"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-y-0 right-0 hidden w-px bg-border lg:block" aria-hidden="true" />
-      <motion.div
-        style={{ y: yDecor }}
-        className="absolute right-5 top-1/2 hidden lg:block"
-        aria-hidden="true"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 0.25, y: "-50%" }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="brand-vertical text-lg text-foreground"
-        >
-          Lakzee Fitness
-        </motion.div>
-      </motion.div>
+        <div className="relative z-10 w-full p-7 sm:p-10 lg:p-16">
+          <div className="max-w-3xl">
+            <p className="micro-label inline-flex items-center gap-2 text-goldenrod">
+              <MapPin className="size-3.5 stroke-[1.75]" aria-hidden="true" />
+              <span>Kunjandiyur, Mettur Dam</span>
+            </p>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-32 lg:px-10">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="eyebrow"
-        >
-          {BRAND.tagline}
-        </motion.p>
+            <h1 className="mt-5 max-w-[14ch] text-[2.85rem] leading-[1.02] font-normal tracking-tight text-dust sm:text-6xl lg:text-[5.25rem]">
+              Train with purpose. Build lasting strength.
+            </h1>
 
-        <AnimatedHeading
-          as={motion.h1}
-          delay={0.8}
-          className="mt-6 max-w-4xl text-[3.4rem] leading-[0.88] sm:text-7xl lg:text-[7.5rem]"
-        >
-          {["Build your", <span key="accent" className="text-brand">strongest <span className="text-foreground">self.</span></span>]}
-        </AnimatedHeading>
+            <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-dust/85 sm:text-lg">
+              Coached weight loss, strength conditioning, and physique
+              preparation at {BRAND.name} under {BRAND.founder} and our Mettur
+              Dam coaching team.
+            </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
-          className="mt-8 flex max-w-xl flex-col gap-4 border-l-2 border-brand pl-5"
-        >
-          <span className="display text-2xl tracking-[0.12em] text-foreground">Lakzee Fitness</span>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            Train harder. Move better. Become stronger.
-          </p>
-        </motion.div>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#prebooking"
+                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-goldenrod px-7 text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors duration-200 hover:bg-brand-deep"
+              >
+                <span>Reserve a slot</span>
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="#transformations"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#dbd4cc]/35 bg-yale/50 px-7 text-xs font-semibold uppercase tracking-[0.16em] text-dust backdrop-blur-sm transition-colors duration-200 hover:border-goldenrod hover:text-goldenrod"
+              >
+                See transformations
+              </a>
+            </div>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.3 }}
-          className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
-        >
-          <a
-            href="#prebooking"
-            className="group relative grid min-h-14 overflow-hidden place-items-center border border-brand bg-transparent px-9 text-sm font-bold uppercase tracking-[0.18em] text-brand transition-colors duration-300 hover:text-primary-foreground"
-            style={{ clipPath: "polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)" }}
-          >
-            <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-brand transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-            <span className="relative z-10 flex items-center gap-2">
-              Start your journey
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </span>
-          </a>
-          <a
-            href="#programs"
-            className="group relative grid min-h-14 overflow-hidden place-items-center border border-border px-9 text-sm font-bold uppercase tracking-[0.18em] text-foreground transition-colors duration-300 hover:border-brand hover:text-brand"
-          >
-            <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-brand/10 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-            <span className="relative z-10 flex items-center gap-2">
-              View programs
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0" aria-hidden="true" />
-            </span>
-          </a>
-        </motion.div>
+          <div className="mt-14 grid items-end gap-8 border-t border-[#7d929e]/35 pt-7 lg:grid-cols-12">
+            <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="micro-label text-steel">{stat.label}</dt>
+                  <dd className="display tabular-metrics mt-2 text-3xl font-medium tracking-tight text-dust sm:text-4xl">
+                    {stat.value}
+                    {stat.suffix}
+                  </dd>
+                </div>
+              ))}
+              <div className="col-span-2 sm:col-span-1">
+                <dt className="micro-label text-steel">Training format</dt>
+                <dd className="display mt-2 text-3xl font-medium tracking-tight text-dust sm:text-4xl">
+                  Studio &amp; online
+                </dd>
+              </div>
+            </dl>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#7d929e]/35 pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+              <div>
+                <p className="text-sm font-medium text-dust">
+                  {BRAND.name} Studio
+                </p>
+                <p className="mt-0.5 text-xs text-dust/75">
+                  Salem Main Road, Opposite Bharat Petrol Bunk
+                </p>
+              </div>
+              <span className="rounded-full bg-goldenrod px-4 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-yale">
+                {BRAND.tagline}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
     </section>
   );
 }

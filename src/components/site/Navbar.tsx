@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BRAND, NAV_LINKS } from "@/lib/site";
 import { media } from "@/lib/media";
@@ -7,6 +7,7 @@ import { media } from "@/lib/media";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -17,48 +18,66 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) {
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled && !open ? "border-b border-border bg-background/92 backdrop-blur-md" : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled && !open
+            ? "border-b border-[#7d929e]/30 bg-yale/92 backdrop-blur-md"
+            : "border-b border-[#7d929e]/20 bg-yale/95 backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:px-10">
-          <a href="#home" className="flex min-w-0 items-center gap-3" aria-label={`${BRAND.name} home`}>
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10">
+          <a
+            href="#home"
+            className="flex min-w-0 items-center gap-3.5"
+            aria-label={`${BRAND.name} home`}
+          >
             <img
               src={media["logo"]}
               alt=""
-              width={80}
-              height={80}
-              className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+              width={56}
+              height={56}
+              className="size-10 shrink-0 rounded-full bg-[#dbd4cc]/10 object-contain p-0.5 sm:size-11"
             />
-            <span className="display whitespace-nowrap text-xl tracking-[0.18em] sm:text-2xl">
-              Lakzee <span className="text-brand">Fitness</span>
+            <span className="display whitespace-nowrap text-xl font-medium tracking-tight text-dust sm:text-2xl">
+              {BRAND.name}
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
+          <nav
+            className="hidden items-center gap-7 xl:flex"
+            aria-label="Main navigation"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="link-underline text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+                className="link-underline text-sm font-medium text-dust/85 transition-colors duration-200 hover:text-dust"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#prebooking"
-              className="clip-angle-tl bg-brand px-6 py-3 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
-              style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors duration-200 hover:bg-brand-deep"
             >
-              Join Now
+              Reserve a slot
             </a>
           </nav>
 
@@ -67,9 +86,9 @@ export function Navbar() {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="grid size-11 place-items-center border border-border text-foreground xl:hidden"
+            className="grid size-11 place-items-center rounded-full border border-[#7d929e]/40 bg-yale text-dust transition-colors hover:border-goldenrod hover:text-goldenrod xl:hidden"
           >
-            <Menu className="size-5" aria-hidden="true" />
+            <Menu className="size-5 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -77,46 +96,75 @@ export function Navbar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-[60] bg-background xl:hidden"
-            initial={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-0 z-[60] flex flex-col bg-yale xl:hidden"
+            initial={reduce ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            exit={reduce ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-center justify-between px-5 py-4">
-              <span className="display text-xl tracking-[0.18em]">
-                Lakzee <span className="text-brand">Fitness</span>
-              </span>
+            <div className="flex h-20 items-center justify-between border-b border-[#7d929e]/30 px-5">
+              <div className="flex items-center gap-3">
+                <img
+                  src={media["logo"]}
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="size-10 object-contain"
+                />
+                <span className="display text-xl font-medium tracking-tight text-dust">
+                  {BRAND.name}
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="grid size-11 place-items-center border border-border"
+                className="grid size-11 place-items-center rounded-full border border-[#7d929e]/40 bg-yale text-dust transition-colors hover:border-goldenrod hover:text-goldenrod"
               >
-                <X className="size-5" aria-hidden="true" />
+                <X className="size-5 stroke-[1.75]" aria-hidden="true" />
               </button>
             </div>
-            <nav className="flex h-[calc(100%-72px)] flex-col justify-center gap-1 px-6 pb-16" aria-label="Mobile navigation">
-              {NAV_LINKS.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
+
+            <nav
+              className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-6"
+              aria-label="Mobile links"
+            >
+              <div className="divide-y divide-[#7d929e]/25">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="display flex min-h-14 items-center justify-between text-2xl font-normal tracking-tight text-dust transition-colors hover:text-goldenrod"
+                  >
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="mt-8 grid gap-3 pb-4">
+                <a
+                  href="#prebooking"
                   onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * i, duration: 0.35 }}
-                  className="display border-b border-border py-4 text-3xl text-foreground"
+                  className="grid min-h-12 place-items-center rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors hover:bg-brand-deep"
                 >
-                  {link.label}
-                </motion.a>
-              ))}
-              <a
-                href="#prebooking"
-                onClick={() => setOpen(false)}
-                className="mt-8 grid min-h-14 place-items-center bg-brand text-sm font-bold uppercase tracking-[0.2em] text-primary-foreground"
-              >
-                Join Now
-              </a>
+                  Reserve a slot
+                </a>
+                <a
+                  href={`tel:${BRAND.phones[0]}`}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#7d929e]/40 px-6 text-xs font-semibold uppercase tracking-[0.14em] text-dust transition-colors hover:border-goldenrod hover:text-goldenrod"
+                >
+                  <Phone
+                    className="size-4 text-goldenrod stroke-[1.75]"
+                    aria-hidden="true"
+                  />
+                  <span>Call {BRAND.phones[0]}</span>
+                </a>
+              </div>
             </nav>
           </motion.div>
         ) : null}
