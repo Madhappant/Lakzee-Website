@@ -12,23 +12,30 @@ import { Membership } from "@/components/site/Membership";
 import { PreBooking } from "@/components/site/PreBooking";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { STRUCTURED_DATA } from "@/lib/site";
+import { BRAND, STRUCTURED_DATA } from "@/lib/site";
 
-const TITLE =
-  "Lakzee Fitness | Strength & Personal Training Studio, Mettur Dam";
+const TITLE = "Lakzee Fitness Studio | Gym & Personal Training, Mettur Dam";
 const DESCRIPTION =
-  "Lakzee Fitness Studio in Mettur Dam: coached strength training, structured fat loss, client transformations, and flexible studio memberships.";
+  "Lakzee Fitness Studio in Kunjandiyur, Mettur Dam: coached strength training, weight loss, physique prep, online coaching, and gym memberships.";
+const CANONICAL_URL = `${BRAND.domain}/`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
+      {
+        name: "robots",
+        content:
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: CANONICAL_URL },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: CANONICAL_URL }],
     scripts: [
       {
         type: "application/ld+json",

@@ -1,7 +1,7 @@
 import { media } from "@/lib/media";
 
 export const BRAND = {
-  domain: "https://lakzeefitness.com",
+  domain: "https://lakzee32.com",
   name: "Lakzee Fitness",
   tagline: "Fitness friend forever",
   founder: "Sakthi Vel",
@@ -324,18 +324,80 @@ export const GALLERY = [
 
 export const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "HealthAndBeautyBusiness",
-  name: "Lakzee Fitness Studio",
-  slogan: BRAND.tagline,
-  email: BRAND.email,
-  telephone: BRAND.phones,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: BRAND.address[0],
-    addressLocality: "Mettur Dam",
-    addressRegion: "Tamil Nadu",
-    postalCode: "636403",
-    addressCountry: "IN",
-  },
-  sameAs: [BRAND.instagramUrl],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${BRAND.domain}/#website`,
+      url: `${BRAND.domain}/`,
+      name: `${BRAND.name} Studio`,
+      description:
+        "Lakzee Fitness Studio in Kunjandiyur, Mettur Dam — coached strength training, weight loss, physique prep, online coaching, and gym memberships.",
+      inLanguage: "en",
+      publisher: { "@id": `${BRAND.domain}/#studio` },
+    },
+    {
+      "@type": "HealthClub",
+      "@id": `${BRAND.domain}/#studio`,
+      name: `${BRAND.name} Studio`,
+      alternateName: BRAND.name,
+      slogan: BRAND.tagline,
+      description:
+        "Personalised strength training, fat loss coaching, competition physique preparation, and transformation guidance in Kunjandiyur, Mettur Dam.",
+      url: `${BRAND.domain}/`,
+      image: {
+        "@type": "ImageObject",
+        url: `${BRAND.domain}/og-image.jpg`,
+        width: 1920,
+        height: 1088,
+      },
+      logo: {
+        "@type": "ImageObject",
+        url: `${BRAND.domain}/favicon.png`,
+        width: 637,
+        height: 391,
+      },
+      email: BRAND.email,
+      telephone: BRAND.phones.map(
+        (num) => `+91-${num.slice(0, 5)}-${num.slice(5)}`,
+      ),
+      founder: {
+        "@type": "Person",
+        name: BRAND.founder,
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${BRAND.address[0]}, ${BRAND.address[1]}, ${BRAND.address[2]}`,
+        addressLocality: "Mettur Dam",
+        addressRegion: "Tamil Nadu",
+        postalCode: "636403",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 11.819472,
+        longitude: 77.861222,
+      },
+      hasMap: `https://maps.google.com/?q=${encodeURIComponent(BRAND.mapsQuery)}`,
+      areaServed: [
+        { "@type": "City", name: "Mettur Dam" },
+        { "@type": "AdministrativeArea", name: "Salem" },
+      ],
+      sameAs: [BRAND.instagramUrl],
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${BRAND.domain}/#webpage`,
+      url: `${BRAND.domain}/`,
+      name: "Lakzee Fitness Studio | Gym & Personal Training, Mettur Dam",
+      isPartOf: { "@id": `${BRAND.domain}/#website` },
+      about: { "@id": `${BRAND.domain}/#studio` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${BRAND.domain}/og-image.jpg`,
+        width: 1920,
+        height: 1088,
+      },
+      inLanguage: "en",
+    },
+  ],
 };

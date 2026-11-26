@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { BRAND, STRUCTURED_DATA } from "@/lib/site";
+import { BRAND } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -87,26 +87,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "Lakzee Fitness Studio" },
-        {
-          name: "description",
-          content:
-            "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
-        },
-        { name: "author", content: "Lakzee Fitness" },
-        { property: "og:title", content: "Lakzee Fitness Studio" },
-        {
-          property: "og:description",
-          content:
-            "Lakzee Fitness Studio — premium gym, personal training and transformations in Mettur Dam.",
-        },
+        { name: "theme-color", content: "#0f3b59" },
+        { name: "author", content: BRAND.name },
+        { name: "geo.region", content: "IN-TN" },
+        { name: "geo.placename", content: "Mettur Dam" },
+        { name: "geo.position", content: "11.819472;77.861222" },
+        { name: "ICBM", content: "11.819472, 77.861222" },
+        { property: "og:site_name", content: `${BRAND.name} Studio` },
+        { property: "og:locale", content: "en_IN" },
         { property: "og:type", content: "website" },
         { property: "og:image", content: `${BRAND.domain}/og-image.jpg` },
-        { property: "og:url", content: BRAND.domain },
+        { property: "og:image:width", content: "1920" },
+        { property: "og:image:height", content: "1088" },
+        {
+          property: "og:image:alt",
+          content:
+            "Lakzee Fitness Studio strength and personal training floor in Mettur Dam",
+        },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: `${BRAND.domain}/og-image.jpg` },
+        {
+          name: "twitter:image:alt",
+          content:
+            "Lakzee Fitness Studio strength and personal training floor in Mettur Dam",
+        },
       ],
       links: [
-        { rel: "canonical", href: BRAND.domain },
         {
           rel: "preconnect",
           href: "https://fonts.googleapis.com",
@@ -125,6 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           href: appCss,
         },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
+        { rel: "apple-touch-icon", href: "/favicon.png" },
       ],
     }),
     shellComponent: RootShell,
@@ -143,10 +150,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <ScrollRestoration />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
-        />
         <Scripts />
       </body>
     </html>

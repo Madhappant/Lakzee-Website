@@ -25,6 +25,9 @@ export function Hero() {
             alt="Athlete training with battle ropes on the Lakzee Fitness floor"
             width={1920}
             height={1088}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             className="size-full object-cover object-[72%_center] opacity-85"
           />
         </motion.div>
