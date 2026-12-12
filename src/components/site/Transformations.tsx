@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BeforeAfterSlider } from "@/components/site/BeforeAfterSlider";
 import { PillToggle, SectionHeader } from "@/components/site/LuxuryPrimitives";
@@ -40,9 +41,16 @@ export function Transformations() {
             />
           }
         />
-        <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-coffee/80 sm:text-base">
+        <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-coffee/80 sm:text-base">
           Drag any divider across the photo to compare before and after client
-          transformations completed through Lakzee coaching.
+          transformations completed through Lakzee coaching.{" "}
+          <Link
+            to="/online-coaching"
+            className="font-medium text-yale underline decoration-[#7d929e]/50 underline-offset-4 transition-colors hover:text-goldenrod"
+          >
+            Read the online coaching breakdown
+          </Link>
+          .
         </p>
 
         <motion.div

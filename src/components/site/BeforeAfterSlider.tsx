@@ -48,6 +48,8 @@ export function BeforeAfterSlider({
       <img
         src={after}
         alt={`${label} after`}
+        width={900}
+        height={1200}
         loading="lazy"
         draggable={false}
         className="absolute inset-0 size-full object-cover object-top"
@@ -59,6 +61,8 @@ export function BeforeAfterSlider({
         <img
           src={before}
           alt={`${label} before`}
+          width={900}
+          height={1200}
           loading="lazy"
           draggable={false}
           className="absolute inset-0 size-full object-cover object-top"

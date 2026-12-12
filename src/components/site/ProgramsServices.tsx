@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -9,7 +10,13 @@ import {
   Users,
 } from "lucide-react";
 import { media } from "@/lib/media";
-import { BRAND, PROGRAMS, SERVICES, WHY_CHOOSE } from "@/lib/site";
+import {
+  BRAND,
+  PROGRAM_DETAILS,
+  PROGRAMS,
+  SERVICES,
+  WHY_CHOOSE,
+} from "@/lib/site";
 import {
   ImageCurtain,
   LuxuryReveal,
@@ -39,6 +46,9 @@ export function ProgramsServices({
 }) {
   const [active, setActive] = useState(0);
   const current = PROGRAMS[active] ?? PROGRAMS[0];
+  const currentSlug =
+    PROGRAM_DETAILS.find((item) => item.title === current?.title)?.slug ??
+    "structured-weight-loss";
   const reduce = useReducedMotion();
 
   return (
@@ -86,8 +96,9 @@ export function ProgramsServices({
                       key={current.image}
                       src={current.image}
                       alt={current.title}
-                      width={800}
-                      height={1000}
+                      loading="lazy"
+                      width={1600}
+                      height={1100}
                       initial={reduce ? false : { opacity: 0.4, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={reduce ? { opacity: 1 } : { opacity: 0.4 }}
@@ -98,26 +109,41 @@ export function ProgramsServices({
                 </div>
 
                 <div className="mt-6 border-t border-[#7d929e]/30 pt-6">
-                  <h3 className="text-3xl font-normal tracking-tight text-dust">
+                  <p className="text-3xl font-normal tracking-tight text-dust">
                     {current.title}
-                  </h3>
+                  </p>
                   <p className="mt-3 text-sm leading-relaxed text-dust/80">
                     {current.body}
                   </p>
-                  <a
-                    href="#prebooking"
-                    onClick={() => {
-                      const mapped = GOAL_MAP[current.title];
-                      if (mapped && onSelectGoal) onSelectGoal(mapped);
-                    }}
-                    className="group/btn mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors hover:bg-brand-deep"
-                  >
-                    <span>Book this track</span>
-                    <ArrowRight
-                      className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </a>
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                    <a
+                      href="#prebooking"
+                      onClick={() => {
+                        const mapped = GOAL_MAP[current.title];
+                        if (mapped && onSelectGoal) onSelectGoal(mapped);
+                      }}
+                      className="group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors hover:bg-brand-deep"
+                    >
+                      <span>Book this track</span>
+                      <ArrowRight
+                        className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <Link
+                      to="/programs/$slug"
+                      params={{ slug: currentSlug }}
+                      className="micro-label link-underline text-dust/85 transition-colors hover:text-goldenrod"
+                    >
+                      Program guide
+                    </Link>
+                    <Link
+                      to="/programs"
+                      className="micro-label link-underline text-steel transition-colors hover:text-goldenrod"
+                    >
+                      All programs
+                    </Link>
+                  </div>
                 </div>
               </NotchedCard>
             </div>

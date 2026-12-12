@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useLocation } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BRAND, NAV_LINKS } from "@/lib/site";
@@ -8,6 +9,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const resolveAnchor = (hash: string) => (isHome ? hash : `/${hash}`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,7 +48,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10">
           <a
-            href="#home"
+            href={isHome ? "#home" : "/"}
             className="flex min-w-0 items-center gap-3.5"
             aria-label={`${BRAND.name} home`}
           >
@@ -67,14 +71,14 @@ export function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={resolveAnchor(link.href)}
                 className="link-underline text-sm font-medium text-dust/85 transition-colors duration-200 hover:text-dust"
               >
                 {link.label}
               </a>
             ))}
             <a
-              href="#prebooking"
+              href={resolveAnchor("#prebooking")}
               className="inline-flex min-h-10 items-center justify-center rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.14em] text-yale transition-colors duration-200 hover:bg-brand-deep"
             >
               Reserve a slot
@@ -136,7 +140,7 @@ export function Navbar() {
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={resolveAnchor(link.href)}
                     onClick={() => setOpen(false)}
                     className="display flex min-h-14 items-center justify-between text-2xl font-normal tracking-tight text-dust transition-colors hover:text-goldenrod"
                   >
@@ -147,7 +151,7 @@ export function Navbar() {
 
               <div className="mt-8 grid gap-3 pb-4">
                 <a
-                  href="#prebooking"
+                  href={resolveAnchor("#prebooking")}
                   onClick={() => setOpen(false)}
                   className="grid min-h-12 place-items-center rounded-full bg-goldenrod px-6 text-xs font-bold uppercase tracking-[0.16em] text-yale transition-colors hover:bg-brand-deep"
                 >

@@ -17,6 +17,8 @@ import { BRAND } from "@/lib/site";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <title>Page Not Found | Lakzee Fitness Studio</title>
+      <meta name="robots" content="noindex, nofollow" />
       <div className="max-w-md text-left">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-3xl text-foreground">Page not found</h2>
@@ -132,6 +134,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
         { rel: "apple-touch-icon", href: "/favicon.png" },
+        {
+          rel: "alternate",
+          type: "text/plain",
+          href: "/llms.txt",
+          title: "LLMs studio overview",
+        },
       ],
     }),
     shellComponent: RootShell,

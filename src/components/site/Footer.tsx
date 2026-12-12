@@ -1,8 +1,13 @@
+import { Link, useLocation } from "@tanstack/react-router";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { media } from "@/lib/media";
 import { BRAND, NAV_LINKS } from "@/lib/site";
 
 export function Footer() {
+  const { pathname } = useLocation();
+  const resolveAnchor = (hash: string) =>
+    pathname === "/" ? hash : `/${hash}`;
+
   return (
     <footer className="overflow-hidden border-t border-[#7d929e]/30 bg-yale pt-20 pb-10 text-dust lg:pt-28">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 lg:grid-cols-12 lg:px-10">
@@ -32,7 +37,7 @@ export function Footer() {
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={resolveAnchor(link.href)}
                   className="text-sm text-dust/80 transition-colors hover:text-goldenrod"
                 >
                   {link.label}
@@ -108,10 +113,39 @@ export function Footer() {
         </p>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-[1440px] flex-col gap-2 border-t border-[#7d929e]/30 px-5 pt-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between lg:px-10">
+      <div className="mx-auto mt-8 flex max-w-[1440px] flex-col gap-4 border-t border-[#7d929e]/30 px-5 pt-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between lg:px-10">
         <p>
           © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
         </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link
+            to="/programs"
+            className="transition-colors hover:text-goldenrod"
+          >
+            Programs Hub
+          </Link>
+          <Link
+            to="/online-coaching"
+            className="transition-colors hover:text-goldenrod"
+          >
+            Online Coaching
+          </Link>
+          <Link
+            to="/privacy-policy"
+            className="transition-colors hover:text-goldenrod"
+          >
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="transition-colors hover:text-goldenrod">
+            Terms
+          </Link>
+          <a
+            href="/llms.txt"
+            className="transition-colors hover:text-goldenrod"
+          >
+            llms.txt
+          </a>
+        </div>
         <p className="micro-label text-steel">{BRAND.tagline}</p>
       </div>
     </footer>

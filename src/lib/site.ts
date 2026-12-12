@@ -331,7 +331,7 @@ export const STRUCTURED_DATA = {
       url: `${BRAND.domain}/`,
       name: `${BRAND.name} Studio`,
       description:
-        "Lakzee Fitness Studio in Kunjandiyur, Mettur Dam — coached strength training, weight loss, physique prep, online coaching, and gym memberships.",
+        "Lakzee Fitness Studio in Kunjandiyur, Mettur Dam: coached strength training, weight loss, physique prep, online coaching, and gym memberships.",
       inLanguage: "en",
       publisher: { "@id": `${BRAND.domain}/#studio` },
     },
@@ -401,3 +401,267 @@ export const STRUCTURED_DATA = {
     },
   ],
 };
+
+export interface ProgramDetail {
+  slug: string;
+  title: string;
+  meta: string;
+  seoTitle: string;
+  seoDescription: string;
+  body: string;
+  directAnswer: string;
+  image: string;
+  goalOption: string;
+  leadCoachName: string;
+  recommendedTier: string;
+  focusPoints: string[];
+  transformationIds: string[];
+  faqs: { question: string; answer: string }[];
+}
+
+export const PROGRAM_DETAILS: ProgramDetail[] = [
+  {
+    slug: "structured-weight-loss",
+    title: "Structured weight loss",
+    meta: "Fat loss and conditioning",
+    seoTitle: "Weight Loss Gym Program in Mettur Dam",
+    seoDescription:
+      "Structured weight loss training at Lakzee Fitness Studio, Kunjandiyur, Mettur Dam: resistance workouts, cardio conditioning, and weekly nutrition accountability.",
+    body: "Progressive fat-loss blocks pairing resistance training, conditioning work, and clear weekly nutrition accountability.",
+    directAnswer:
+      "Lakzee Fitness Studio runs progressive fat-loss blocks in Kunjandiyur, Mettur Dam combining resistance training, metabolic conditioning, and weekly nutrition accountability. Rather than crash dieting, coaches track bodyweight, measurements, and lifting progression across multi-week blocks for both studio members and online clients.",
+    image: media["gym-6"],
+    goalOption: "Weight Loss",
+    leadCoachName: "Sakthi",
+    recommendedTier: "Premium",
+    focusPoints: [
+      "Resistance sessions across free weights, machines, and racks to preserve lean muscle during a calorie deficit",
+      "Progressive cardio conditioning on treadmills, spin bikes, battle ropes, and rowing stations",
+      "Practical weekly nutrition check-ins aligned with sustainable Indian everyday eating",
+      "Structured onboarding suitable for complete beginners as well as returning lifters",
+    ],
+    transformationIds: ["f1", "f2", "m4", "m5"],
+    faqs: [
+      {
+        question:
+          "How is weight loss coached at Lakzee Fitness Studio in Mettur Dam?",
+        answer:
+          "Weight loss coaching at Lakzee pairs strength sessions with progressive cardio work and weekly check-ins led by head coach Sakthi Vel and the floor team. Workouts scale to your starting fitness level so fat loss happens alongside measurable strength retention.",
+      },
+      {
+        question:
+          "Can I follow the weight loss program online if I live outside Mettur Dam?",
+        answer:
+          "Yes. Lakzee Fitness runs remote online weight-loss blocks with documented client results ranging from 60-day cuts (90 kg down to 79 kg) to longer fat-loss blocks (85 kg down to 64 kg). Visit or message the studio desk to select your format.",
+      },
+    ],
+  },
+  {
+    slug: "womens-fitness",
+    title: "Women's strength & conditioning",
+    meta: "Coached women's routines",
+    seoTitle: "Women's Gym & Personal Training in Mettur Dam",
+    seoDescription:
+      "Women's strength foundations, form coaching, and fat-loss routines with coach Bhuvana at Lakzee Fitness Studio in Kunjandiyur, Mettur Dam.",
+    body: "Supportive strength training, posture and form confidence, and sustainable routines guided by women's fitness coach Bhuvana.",
+    directAnswer:
+      "At Lakzee Fitness Studio in Kunjandiyur, Mettur Dam, coach Bhuvana guides women through foundational strength training, exercise form confidence, and sustainable nutrition routines. Programs support beginner women stepping onto a free-weight floor for the first time as well as online fat-loss coaching blocks.",
+    image: media["gym-4"],
+    goalOption: "Weight Loss",
+    leadCoachName: "Bhuvana",
+    recommendedTier: "Premium",
+    focusPoints: [
+      "Step-by-step technique instruction across dumbbells, cables, machines, and lower-body lifts",
+      "Supportive, non-intimidating coaching culture tailored for first-time gym members",
+      "Targeted fat loss and strength toning backed by documented women's transformation blocks",
+      "Available both on the Kunjandiyur studio floor and via remote online coaching",
+    ],
+    transformationIds: ["f1", "f2", "f3"],
+    faqs: [
+      {
+        question:
+          "Does Lakzee Fitness have a dedicated women's fitness coach in Mettur Dam?",
+        answer:
+          "Yes. Coach Bhuvana leads women's fitness training at Lakzee Fitness Studio, focusing on strength foundations, form confidence, and practical nutrition routines tailored to sustainable everyday schedules.",
+      },
+      {
+        question:
+          "Is women's coaching beginner friendly if I have never lifted weights?",
+        answer:
+          "Yes. Every beginner starts with supervised form fundamentals, manageable machine and dumbbell progressions, and guided pacing so you build confidence safely across your first few weeks.",
+      },
+    ],
+  },
+  {
+    slug: "physique-contest-prep",
+    title: "Physique & competition prep",
+    meta: "Hypertrophy & stage peaks",
+    seoTitle: "Bodybuilding & Physique Coaching in Mettur Dam",
+    seoDescription:
+      "Competitive bodybuilding prep, hypertrophy programming, and stage conditioning with coach Vijay at Lakzee Fitness Studio, Mettur Dam.",
+    body: "Structured hypertrophy splits, stage posing feedback, and peak-week conditioning led by competitive athlete Vijay.",
+    directAnswer:
+      "Physique and competition preparation at Lakzee Fitness Studio in Mettur Dam is coached by competitive stage athlete Vijay alongside head coach Sakthi Vel. Training covers targeted muscle hypertrophy, structured fat-loss phases, stage posing practice, and conditioning peaks using commercial free-weight and plate-loaded zones.",
+    image: media["comp-1"],
+    goalOption: "Muscle Gain",
+    leadCoachName: "Vijay",
+    recommendedTier: "VIP",
+    focusPoints: [
+      "Hypertrophy programming built around weak-point symmetry and progressive overload",
+      "Full free-weight area, squat racks, cables, and pin/plate-loaded equipment on floor",
+      "Competition stage posing practice and structured conditioning timelines",
+      "1-on-1 VIP coaching option with priority studio slots and diet tracking",
+    ],
+    transformationIds: ["m1", "m2", "m3"],
+    faqs: [
+      {
+        question:
+          "Who coaches bodybuilding and contest preparation at Lakzee Fitness?",
+        answer:
+          "Competitive stage athlete Vijay leads physique and bodybuilding contest prep at Lakzee Fitness Studio, covering hypertrophy blocks, conditioning peaks, and stage posing alongside head coach Sakthi.",
+      },
+      {
+        question:
+          "Do I need competition experience to join hypertrophy training?",
+        answer:
+          "No. Structured muscle gain and body recomposition plans work for everyday lifters aiming to add lean mass as well as athletes preparing for local or state bodybuilding stages.",
+      },
+    ],
+  },
+  {
+    slug: "recovery-rehabilitation",
+    title: "Recovery & rehabilitation",
+    meta: "Mobility and corrective work",
+    seoTitle: "Recovery & Mobility Training in Mettur Dam",
+    seoDescription:
+      "Controlled, low-impact strength training and mobility coaching to restore movement confidence at Lakzee Fitness Studio, Mettur Dam.",
+    body: "Controlled, low-impact strength work designed to restore joint mobility and rebuild confidence after setbacks.",
+    directAnswer:
+      "Recovery and rehabilitation training at Lakzee Fitness Studio uses controlled, low-impact resistance and mobility work to help Mettur Dam members rebuild joint stability and movement confidence after training layoffs or minor setbacks. Coached regressions match your pain-free range before adding external load.",
+    image: media["gym-3"],
+    goalOption: "General Fitness",
+    leadCoachName: "Sakthi",
+    recommendedTier: "VIP",
+    focusPoints: [
+      "Low-impact cable, machine, and bodyweight movements emphasizing joint alignment",
+      "Gradual range-of-motion progression under direct floor supervision",
+      "Balanced core, posterior chain, and postural strengthening around everyday movement patterns",
+      "Personalized load pacing tailored to individual recovery timelines",
+    ],
+    transformationIds: [],
+    faqs: [
+      {
+        question:
+          "How does supervised recovery training differ from standard open gym access?",
+        answer:
+          "Standard open gym access leaves exercise selection up to you. Coached recovery work uses controlled tempos, machine and cable stability, and supervised progression tailored to your comfortable range of motion.",
+      },
+      {
+        question:
+          "Should I book a consultation before starting post-layoff strength training?",
+        answer:
+          "Yes. Reserve a pre-booking slot or call the studio desk (+91-90876-89926) so head coach Sakthi can review your movement background and schedule a supervised onboarding check.",
+      },
+    ],
+  },
+  {
+    slug: "spinning-cardio",
+    title: "Spinning & cardio class",
+    meta: "Group stamina and intervals",
+    seoTitle: "Spinning, HIIT & Cardio Classes in Mettur Dam",
+    seoDescription:
+      "Spin bikes, HIIT, Zumba, yoga, and commercial cardio conditioning classes at Lakzee Fitness Studio, Kunjandiyur, Mettur Dam.",
+    body: "High-output spin and interval sessions built to raise cardiovascular endurance and daily stamina.",
+    directAnswer:
+      "Lakzee Fitness Studio offers group spinning, HIIT intervals, Zumba, and yoga sessions alongside commercial treadmills, ellipticals, spin bikes, and battle ropes in Kunjandiyur, Mettur Dam. Group formats keep intensity consistent while building aerobic endurance and energy levels.",
+    image: media["gym-8"],
+    goalOption: "General Fitness",
+    leadCoachName: "Dhanush",
+    recommendedTier: "Premium",
+    focusPoints: [
+      "Coach-paced indoor spinning sessions built around structured work-and-recovery intervals",
+      "Group fitness lineup spanning HIIT circuits, Zumba, mobility, and yoga sessions",
+      "Commercial treadmill, elliptical, battle rope, and rowing stations on the studio floor",
+      "Included directly within the Premium and VIP membership tiers",
+    ],
+    transformationIds: [],
+    faqs: [
+      {
+        question:
+          "What group fitness classes are available at Lakzee Fitness Mettur Dam?",
+        answer:
+          "Lakzee Fitness runs energizing group training across indoor spinning, HIIT conditioning, yoga, mobility work, and Zumba alongside individual cardio equipment.",
+      },
+      {
+        question:
+          "Which membership plan includes spinning and group fitness classes?",
+        answer:
+          "The Premium and VIP membership plans include group fitness classes in addition to full gym floor and cardio equipment access.",
+      },
+    ],
+  },
+  {
+    slug: "children-youth-fitness",
+    title: "Children & youth fitness",
+    meta: "Youth athleticism",
+    seoTitle: "Youth Athletic & Fitness Training in Mettur Dam",
+    seoDescription:
+      "Coach-supervised movement skills, coordination, and age-appropriate athletic fundamentals for young athletes at Lakzee Fitness Studio, Mettur Dam.",
+    body: "Coach-supervised movement, coordination, and athletic strength foundations built safely for younger lifters.",
+    directAnswer:
+      "Children and youth fitness at Lakzee Fitness Studio teaches proper movement mechanics, coordination, balance, and safe athletic strength under constant coach supervision led by Dhanush. Training develops general athleticism and lifelong movement habits rather than maximal barbell lifting.",
+    image: media["welcome"],
+    goalOption: "Beginner Fitness",
+    leadCoachName: "Dhanush",
+    recommendedTier: "Premium",
+    focusPoints: [
+      "Motor coordination, agility drills, balance, and medicine-ball fundamentals",
+      "Strict form coaching with age-appropriate resistance and bodyweight progression",
+      "Encouraging team-style atmosphere led by strength & conditioning coach Dhanush",
+      "Focus on injury resilience, posture, and carryover for school sports",
+    ],
+    transformationIds: [],
+    faqs: [
+      {
+        question:
+          "How is strength training kept safe for children and teen beginners?",
+        answer:
+          "Youth sessions emphasize bodyweight mastery, movement quality, coordination, and light progressive resistance strictly under coach supervision with zero ego lifting.",
+      },
+      {
+        question: "What goals does youth athletic training support?",
+        answer:
+          "It builds stamina, agility, posture, and foundational strength that carry over smoothly to school sports and healthy daily activity.",
+      },
+    ],
+  },
+];
+
+export const STUDIO_FAQS: { question: string; answer: string }[] = [
+  {
+    question: "Where is Lakzee Fitness Studio located in Mettur Dam?",
+    answer:
+      "Lakzee Fitness Studio is on Salem Main Road, Opposite Bharat Petrol Bunk, in Kunjandiyur, Mettur Dam – 04, Tamil Nadu 636403. You can call +91-90876-89926 or +91-90875-20750 or reserve a pre-booking slot before walking in.",
+  },
+  {
+    question: "What membership plans does Lakzee Fitness offer?",
+    answer:
+      "Lakzee offers three membership tiers: Basic (full open gym floor, cardio line, free weights, and lockers), Premium (adds group classes, structured training plan, and monthly progress review), and VIP (adds 1-on-1 personal training, nutrition guidance, and priority slots). Current rates are confirmed directly at the studio desk or by phone.",
+  },
+  {
+    question: "Are personal trainers and female coaching available?",
+    answer:
+      "Yes. Head coach and founder Sakthi Vel leads individualized programming alongside women's fitness coach Bhuvana, physique and competition coach Vijay, and strength and conditioning coach Dhanush.",
+  },
+  {
+    question:
+      "Does Lakzee Fitness provide online weight loss and transformation coaching?",
+    answer:
+      "Yes. Alongside in-studio coaching in Mettur Dam, Lakzee provides remote online coaching blocks with structured training, nutrition check-ins, and measurable outcomes (documented client transformations include 85 kg down to 64 kg and 90 kg down to 79 kg over 60 days).",
+  },
+  {
+    question: "Is Lakzee Fitness beginner friendly for first-time gym members?",
+    answer:
+      "Yes. Certified coaches supervise form and progression across every routine, helping complete beginners start safely with structured machine, dumbbell, and conditioning foundations.",
+  },
+];
